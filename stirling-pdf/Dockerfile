@@ -1,1 +1,1 @@
-FROM frooodle/s-pdf:3.3.0
+FROM frooodle/s-pdf:3.5.0
