@@ -1,6 +1,6 @@
 services:
   nginx:
-    image: lzocateli/nginx:1.28.0-bookworm
+    image: lzocateli/nginx:1.30.9-alpine-v1
     container_name: nginx
     restart: unless-stopped
     healthcheck:
