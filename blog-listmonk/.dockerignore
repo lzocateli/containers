@@ -1,7 +1,9 @@
-# Somente o Dockerfile e a configuração pública participam do build.
+# Somente os arquivos necessários participam do build.
 *
 !Dockerfile
 !config.toml
+!go.mod
+!go.sum.security
 .git
 .env
 .env.*

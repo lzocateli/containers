@@ -95,8 +95,9 @@ aprovação de `container-release`; confirme o digest no Docker Hub após o push
 ## Fontes e licenças
 
 - [Listmonk v6.2.0 e licença AGPL](https://github.com/knadh/listmonk/tree/v6.2.0).
-  A fonte exata e as versões aplicadas no build estão no
-  [Dockerfile](https://github.com/lzocateli/containers/blob/main/blog-listmonk/Dockerfile).
+  O [Dockerfile](https://github.com/lzocateli/containers/blob/main/blog-listmonk/Dockerfile)
+  fixa a fonte e as bases por digest. O `go.mod` trava os módulos da recompilação;
+  `go.sum.security` complementa o `go.sum` upstream com os checksums dos módulos atualizados.
 - [Alpine Linux](https://alpinelinux.org/) e [Go](https://go.dev/) e suas dependências
   mantêm as respectivas licenças upstream. O Go é usado somente no estágio de build.
 - A licença MIT cobre apenas o conteúdo original deste repositório; consulte
