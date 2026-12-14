@@ -49,6 +49,7 @@ jobs:
       platform_matrix: ${{ steps.catalog.outputs.platform_matrix }}
       platforms: ${{ steps.catalog.outputs.platforms }}
       smoke_test: ${{ steps.catalog.outputs.smoke_test }}
+      trivy_ignore_vulnerabilities: ${{ steps.catalog.outputs.trivy_ignore_vulnerabilities }}
     steps:
       - name: Validar ator autorizado para disparo manual
         shell: bash
@@ -149,10 +150,12 @@ jobs:
           platform_matrix="$(jq -c '[.platforms[] | {platform: ., suffix: gsub("/"; "-")}]' <<<"$entry")"
           selected_platforms="$(jq -r '.platforms | join(",")' <<<"$entry")"
           smoke_test="$(jq -r '.smokeTest // empty' <<<"$entry")"
+          trivy_ignore_vulnerabilities="$(jq -c '.trivyIgnoreVulnerabilities // []' <<<"$entry")"
           {
             echo "platform_matrix=$platform_matrix"
             echo "platforms=$selected_platforms"
             echo "smoke_test=$smoke_test"
+            echo "trivy_ignore_vulnerabilities=$trivy_ignore_vulnerabilities"
           } >> "$GITHUB_OUTPUT"
 
       - name: Validar Dockerfile com BuildKit
@@ -222,6 +225,15 @@ jobs:
           output: sbom-${{ inputs.image_name }}-${{ matrix.target.suffix }}.cdx.json
           exit-code: "0"
 
+      - name: Preparar exceções Trivy do catálogo
+        shell: bash
+        env:
+          TRIVY_IGNORE_VULNERABILITIES: ${{ needs.validate.outputs.trivy_ignore_vulnerabilities || '[]' }}
+        run: |
+          set -euo pipefail
+          : > trivy-ignore
+          jq -r '.[]' <<<"$TRIVY_IGNORE_VULNERABILITIES" > trivy-ignore
+
       - name: Bloquear vulnerabilidades críticas corrigíveis
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -230,6 +242,7 @@ jobs:
           format: table
           severity: CRITICAL
           ignore-unfixed: true
+          trivyignores: trivy-ignore
           exit-code: "1"
 
       - name: Publicar evidências de segurança
