@@ -18,7 +18,7 @@ Imagem base do ASP.NET Core 10 em Ubuntu 24.04 para executar aplicações framew
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/dotnet-aspnet:10.0.16-noble-v1` |
+| Imagem | `lzocateli/dotnet-aspnet:10.0.16-noble-v2` |
 | Imagem base | Digest do manifest multi-arquitetura de `mcr.microsoft.com/dotnet/aspnet:10.0-noble` |
 | Plataformas | `linux/amd64`, `linux/arm64` |
 | Usuário padrão | `1654:1654` (`APP_UID` da imagem oficial) |
@@ -49,8 +49,8 @@ Imagem base do ASP.NET Core 10 em Ubuntu 24.04 para executar aplicações framew
 ## Início rápido
 
 ```bash
-docker pull lzocateli/dotnet-aspnet:10.0.16-noble-v1
-docker run --rm lzocateli/dotnet-aspnet:10.0.16-noble-v1
+docker pull lzocateli/dotnet-aspnet:10.0.16-noble-v2
+docker run --rm lzocateli/dotnet-aspnet:10.0.16-noble-v2
 ```
 
 Para executar uma aplicação publicada em `./out`:
@@ -59,7 +59,7 @@ Para executar uma aplicação publicada em `./out`:
 docker run --rm \
   --publish 127.0.0.1:8080:8080 \
   --volume "$PWD/out:/app:ro" \
-  lzocateli/dotnet-aspnet:10.0.16-noble-v1 \
+  lzocateli/dotnet-aspnet:10.0.16-noble-v2 \
   Aplicacao.dll
 ```
 
@@ -75,7 +75,7 @@ COPY --chown=1654:1654 . .
 RUN --mount=type=cache,target=/home/app/.nuget/packages,uid=1654,gid=1654 \
     dotnet publish --configuration Release --output /out
 
-FROM lzocateli/dotnet-aspnet:10.0.16-noble-v1 AS runtime
+FROM lzocateli/dotnet-aspnet:10.0.16-noble-v2 AS runtime
 COPY --from=build --chown=1654:1654 /out .
 CMD ["Aplicacao.dll"]
 ```
@@ -144,7 +144,7 @@ Defina o health check na imagem da aplicação ou no orquestrador usando uma rot
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/dotnet-aspnet:10.0.16-noble-v1 dotnet-aspnet
+docker build --pull --tag lzocateli/dotnet-aspnet:10.0.16-noble-v2 dotnet-aspnet
 ```
 
 Para múltiplas plataformas:
@@ -152,7 +152,7 @@ Para múltiplas plataformas:
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --tag lzocateli/dotnet-aspnet:10.0.16-noble-v1 \
+  --tag lzocateli/dotnet-aspnet:10.0.16-noble-v2 \
   dotnet-aspnet
 ```
 
@@ -160,7 +160,7 @@ docker buildx build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `10.0.16-noble-v1` | Imutável | ASP.NET Core 10.0.16 em Ubuntu 24.04 | Runtime produtivo framework-dependent |
+| `10.0.16-noble-v2` | Imutável | ASP.NET Core 10.0.16 em Ubuntu 24.04 | Runtime produtivo framework-dependent |
 | `10.0.15-noble-v1` | Imutável | ASP.NET Core 10.0.15 em Ubuntu 24.04 | Substituir: afetada por CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH, Microsoft.NETCore.App.Runtime) |
 | `10.0.14-noble-v1` | Imutável | ASP.NET Core 10.0.14 em Ubuntu 24.04 | Substituir: afetada por CVE-2026-114146, CVE-2026-114147 e CVE-2026-114149 (HIGH, Microsoft.AspNetCore.App.Runtime) |
 | `10.0.13-noble-v1` | Imutável | ASP.NET Core 10.0.13 em Ubuntu 24.04 | Substituir: afetada por GHSA-p3jp-9v83-76w9 (HIGH, Microsoft.NETCore.App.Runtime) |
@@ -174,9 +174,9 @@ Antes da publicação, execute:
 
 ```bash
 docker buildx build --check --file dotnet-aspnet/Dockerfile dotnet-aspnet
-docker build --pull --tag lzocateli/dotnet-aspnet:10.0.16-noble-v1 dotnet-aspnet
-docker run --rm lzocateli/dotnet-aspnet:10.0.16-noble-v1
-docker inspect lzocateli/dotnet-aspnet:10.0.16-noble-v1
+docker build --pull --tag lzocateli/dotnet-aspnet:10.0.16-noble-v2 dotnet-aspnet
+docker run --rm lzocateli/dotnet-aspnet:10.0.16-noble-v2
+docker inspect lzocateli/dotnet-aspnet:10.0.16-noble-v2
 ```
 
 Além do smoke test da base, construa uma aplicação mínima com o SDK correspondente e valide HTTP, sinais, execução não root e filesystem somente leitura. Na release, execute scan de vulnerabilidades e confira SBOM, proveniência, labels e manifests das plataformas.
@@ -187,7 +187,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `dotnet-aspnet`;
 - `image_name`: `dotnet-aspnet`;
-- `image_tag`: `10.0.16-noble-v1`;
+- `image_tag`: `10.0.16-noble-v2`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64,linux/arm64`.
 
@@ -222,7 +222,7 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
-- `10.0.16-noble-v1`: atualização para ASP.NET Core 10.0.16, que corrige CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH, negação de serviço no Microsoft.NETCore.App.Runtime), e atualização explícita de `libc6`/`libc-bin` para 2.39-0ubuntu8.13, que corrige CVE-2026-136270 (HIGH) enquanto a base oficial não a traz.
+- `10.0.16-noble-v2`: atualização para ASP.NET Core 10.0.16, que corrige CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH, negação de serviço no Microsoft.NETCore.App.Runtime), e atualização explícita de `libc6`/`libc-bin` para 2.39-0ubuntu8.13, que corrige CVE-2026-136270 (HIGH) enquanto a base oficial não a traz.
 - `10.0.15-noble-v1`: atualização para ASP.NET Core 10.0.15, que corrige CVE-2026-114146, CVE-2026-114147 e CVE-2026-114149 (HIGH, Microsoft.AspNetCore.App.Runtime).
 - `10.0.14-noble-v1`: atualização para ASP.NET Core 10.0.14, que corrige GHSA-p3jp-9v83-76w9 (HIGH, Microsoft.NETCore.App.Runtime).
 - `10.0.13-noble-v1`: atualização para ASP.NET Core 10.0.13, que corrige CVE-2026-70188 e CVE-2026-88092 (críticas, ASP.NET Core); primeira tag no formato `<versao-upstream>-vN`.

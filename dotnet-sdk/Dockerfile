@@ -2,7 +2,7 @@
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde AS runtime
 
-ARG IMAGE_VERSION="10.0.405-noble-v1"
+ARG IMAGE_VERSION="10.0.405-noble-v2"
 
 LABEL org.opencontainers.image.title="lzocateli/dotnet-sdk" \
 	org.opencontainers.image.description=".NET 10 SDK com ferramentas de diagnóstico de rede para builds em contêineres." \

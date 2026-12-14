@@ -1,6 +1,6 @@
 services:
   listmonk:
-    image: lzocateli/listmonk:6.2.0-v1
+    image: lzocateli/listmonk:6.2.0-v2
     container_name: blog-listmonk
     restart: unless-stopped
     ports:

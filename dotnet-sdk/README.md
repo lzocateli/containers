@@ -18,7 +18,7 @@ Imagem do .NET 10 SDK para compilação, testes e publicação de aplicações e
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/dotnet-sdk:10.0.405-noble-v1` |
+| Imagem | `lzocateli/dotnet-sdk:10.0.405-noble-v2` |
 | Imagem base | Digest do manifest multi-arquitetura de `mcr.microsoft.com/dotnet/sdk:10.0-noble` |
 | Plataformas | `linux/amd64`, `linux/arm64` |
 | Usuário padrão | `1654:1654` (`APP_UID` da imagem oficial) |
@@ -45,8 +45,8 @@ Imagem do .NET 10 SDK para compilação, testes e publicação de aplicações e
 ## Início rápido
 
 ```bash
-docker pull lzocateli/dotnet-sdk:10.0.405-noble-v1
-docker run --rm lzocateli/dotnet-sdk:10.0.405-noble-v1
+docker pull lzocateli/dotnet-sdk:10.0.405-noble-v2
+docker run --rm lzocateli/dotnet-sdk:10.0.405-noble-v2
 ```
 
 Para compilar um projeto no diretório atual:
@@ -54,7 +54,7 @@ Para compilar um projeto no diretório atual:
 ```bash
 docker run --rm \
   --volume "$PWD:/workspace" \
-  lzocateli/dotnet-sdk:10.0.405-noble-v1 \
+  lzocateli/dotnet-sdk:10.0.405-noble-v2 \
   dotnet publish --configuration Release --output /workspace/out
 ```
 
@@ -65,7 +65,7 @@ O diretório montado deve permitir escrita pelo UID `1654`. Não monte o socket 
 ```yaml
 services:
   build:
-    image: lzocateli/dotnet-sdk:10.0.405-noble-v1
+    image: lzocateli/dotnet-sdk:10.0.405-noble-v2
     user: "1654:1654"
     working_dir: /workspace
     volumes:
@@ -93,7 +93,7 @@ Sem entrypoint fixo, o primeiro argumento de `docker run` pode substituir `dotne
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM lzocateli/dotnet-sdk:10.0.405-noble-v1 AS build
+FROM lzocateli/dotnet-sdk:10.0.405-noble-v2 AS build
 WORKDIR /workspace
 COPY --chown=1654:1654 . .
 RUN --mount=type=cache,target=/home/app/.nuget/packages,uid=1654,gid=1654 \
@@ -108,7 +108,7 @@ ENTRYPOINT ["dotnet", "Aplicacao.dll"]
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/dotnet-sdk:10.0.405-noble-v1 dotnet-sdk
+docker build --pull --tag lzocateli/dotnet-sdk:10.0.405-noble-v2 dotnet-sdk
 ```
 
 Para múltiplas plataformas:
@@ -116,7 +116,7 @@ Para múltiplas plataformas:
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --tag lzocateli/dotnet-sdk:10.0.405-noble-v1 \
+  --tag lzocateli/dotnet-sdk:10.0.405-noble-v2 \
   dotnet-sdk
 ```
 
@@ -124,7 +124,7 @@ docker buildx build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `10.0.405-noble-v1` | Imutável | .NET SDK 10.0.405 (runtimes 10.0.16) em Ubuntu 24.04 | Builds versionados e CI |
+| `10.0.405-noble-v2` | Imutável | .NET SDK 10.0.405 (runtimes 10.0.16) em Ubuntu 24.04 | Builds versionados e CI |
 | `10.0.404-noble-v1` | Imutável | .NET SDK 10.0.404 (runtimes 10.0.15) em Ubuntu 24.04 | Substituir: runtimes afetados por CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH) |
 | `10.0.403-noble-v1` | Imutável | .NET SDK 10.0.403 (runtimes 10.0.14) em Ubuntu 24.04 | Substituir: runtimes anteriores às correções de segurança da 10.0.15 |
 | `10.0.402-noble-v1` | Imutável | .NET SDK 10.0.402 (runtimes 10.0.13) em Ubuntu 24.04 | Substituir: runtimes afetados por GHSA-p3jp-9v83-76w9 (HIGH, Microsoft.NETCore.App.Runtime) |
@@ -138,9 +138,9 @@ Antes da publicação, execute:
 
 ```bash
 docker buildx build --check --file dotnet-sdk/Dockerfile dotnet-sdk
-docker build --pull --tag lzocateli/dotnet-sdk:10.0.405-noble-v1 dotnet-sdk
-docker run --rm lzocateli/dotnet-sdk:10.0.405-noble-v1 dotnet --info
-docker inspect lzocateli/dotnet-sdk:10.0.405-noble-v1
+docker build --pull --tag lzocateli/dotnet-sdk:10.0.405-noble-v2 dotnet-sdk
+docker run --rm lzocateli/dotnet-sdk:10.0.405-noble-v2 dotnet --info
+docker inspect lzocateli/dotnet-sdk:10.0.405-noble-v2
 ```
 
 Confirme também os ignores, as duas plataformas, o usuário não root, as ferramentas instaladas, scan de vulnerabilidades, SBOM e proveniência.
@@ -151,7 +151,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `dotnet-sdk`;
 - `image_name`: `dotnet-sdk`;
-- `image_tag`: `10.0.405-noble-v1`;
+- `image_tag`: `10.0.405-noble-v2`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64,linux/arm64`.
 
@@ -187,7 +187,7 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
-- `10.0.405-noble-v1`: atualização para .NET SDK 10.0.405, par oficial do .NET 10.0.16, que corrige CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH, negação de serviço no Microsoft.NETCore.App.Runtime).
+- `10.0.405-noble-v2`: atualização para .NET SDK 10.0.405, par oficial do .NET 10.0.16, que corrige CVE-2026-128145 / GHSA-jhxf-6qff-p2jg (HIGH, negação de serviço no Microsoft.NETCore.App.Runtime).
 - `10.0.404-noble-v1`: atualização para .NET SDK 10.0.404, par oficial do .NET 10.0.15 (atualização de segurança de 2026-11-10, incluindo CVE-2026-114146, CVE-2026-114147 e CVE-2026-114149); a base oficial já traz `libbrotli1` 1.1.0-2ubuntu0.1, então a atualização explícita do pacote foi removida.
 - `10.0.403-noble-v1`: atualização para .NET SDK 10.0.403, par oficial do .NET 10.0.14, que corrige GHSA-p3jp-9v83-76w9 (HIGH, Microsoft.NETCore.App.Runtime); `libbrotli1` atualizado para corrigir a CVE-2026-111497 (HIGH).
 - `10.0.402-noble-v1`: atualização para .NET SDK 10.0.402, par oficial do .NET 10.0.13 (atualização de segurança de 2026-10-13); primeira tag no formato `<versao-upstream>-vN`.
