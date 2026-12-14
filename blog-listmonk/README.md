@@ -20,7 +20,7 @@ empacotados são os da mesma versão oficial.
 
 | Item | Valor |
 | --- | --- |
-| Tag imutável | `lzocateli/listmonk:6.2.0-v1` |
+| Tag imutável | `lzocateli/listmonk:6.2.0-v2` |
 | Runtime | Alpine Linux 3.24 (base 3.24.3 atualizada no build), `linux/amd64` |
 | Processo | `docker-entrypoint.sh ./listmonk` em `/listmonk` |
 | Usuário | `root` por padrão para preservar o bootstrap do entrypoint; `PUID`/`PGID` permitem baixar privilégios antes de executar a aplicação |
@@ -50,7 +50,7 @@ inclua os uploads no backup. Listas, campanhas, usuários e configurações do p
 ficam no PostgreSQL.
 
 ```bash
-docker run --rm lzocateli/listmonk:6.2.0-v1 ./listmonk --version
+docker run --rm lzocateli/listmonk:6.2.0-v2 ./listmonk --version
 ```
 
 Em uma instalação nova, inicialize o banco e acesse `http://localhost:9000` para
@@ -81,7 +81,7 @@ a configuração de `newsletter.zocate.li`.
 
 ```bash
 docker buildx build --check --file blog-listmonk/Dockerfile blog-listmonk
-docker build --pull --platform linux/amd64 -t lzocateli/listmonk:6.2.0-v1 blog-listmonk
+docker build --pull --platform linux/amd64 -t lzocateli/listmonk:6.2.0-v2 blog-listmonk
 ```
 
 Além do build, valide `./listmonk --version`, a migração/saúde com PostgreSQL
@@ -89,7 +89,7 @@ descartável e o scan Trivy da imagem final com `HIGH,CRITICAL`, sem excluir ach
 sem correção. Não publique esta versão se houver achados nessas severidades.
 
 No workflow **Publicar imagem de container**, use `blog-listmonk`, `listmonk`,
-`6.2.0-v1`, `Dockerfile` e `linux/amd64`. Verifique o relatório e o SBOM antes da
+`6.2.0-v2`, `Dockerfile` e `linux/amd64`. Verifique o relatório e o SBOM antes da
 aprovação de `container-release`; confirme o digest no Docker Hub após o push.
 
 ## Fontes e licenças

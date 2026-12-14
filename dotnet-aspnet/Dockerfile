@@ -2,7 +2,7 @@
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble@sha256:db6fcdd710c211641d62440426fc18c60a374901a3d50a9861efb033d09dfd5c AS runtime
 
-ARG IMAGE_VERSION="10.0.16-noble-v1"
+ARG IMAGE_VERSION="10.0.16-noble-v2"
 
 LABEL org.opencontainers.image.title="lzocateli/dotnet-aspnet" \
 	org.opencontainers.image.description="Runtime ASP.NET Core 10 em Ubuntu Noble para aplicações em contêineres produtivos." \

@@ -13,7 +13,7 @@ COPY go.mod go.sum ./
 RUN go mod download \
     && go mod verify \
     && go build -mod=readonly -trimpath \
-        -ldflags="-s -w -X main.versionString=v6.2.0 -X 'main.buildString=v6.2.0 (6.2.0-v1)'" \
+        -ldflags="-s -w -X main.versionString=v6.2.0 -X 'main.buildString=v6.2.0 (6.2.0-v2)'" \
         -o /tmp/listmonk ./cmd \
     && go build -mod=readonly -trimpath -o /tmp/stuffbin github.com/knadh/stuffbin/stuffbin
 
@@ -31,7 +31,7 @@ LABEL org.opencontainers.image.title="Listmonk para zocate.li" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/blog-listmonk" \
       org.opencontainers.image.url="https://listmonk.app/" \
-      org.opencontainers.image.version="6.2.0-v1"
+      org.opencontainers.image.version="6.2.0-v2"
 
 ENV TZ=America/Sao_Paulo
 RUN apk upgrade --no-cache \
