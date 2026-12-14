@@ -400,6 +400,89 @@
       "platforms": ["linux/amd64"],
       "scanPlatform": "linux/amd64",
       "validation": "build"
+    },
+    {
+      "id": "prometheus",
+      "imageName": "prometheus",
+      "context": "prometheus",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "alertmanager",
+      "imageName": "alertmanager",
+      "context": "alertmanager",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "grafana",
+      "imageName": "grafana",
+      "context": "grafana",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "trivyIgnoreVulnerabilities": ["CVE-2026-21728", "CVE-2026-28377"],
+      "reason": "HIGH na biblioteca grafana/tempo compilada no binário; sem release do Grafana corrigida e datasource Tempo não usado."
+    },
+    {
+      "id": "blackbox-exporter",
+      "imageName": "blackbox-exporter",
+      "context": "blackbox-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "unpoller",
+      "imageName": "unpoller",
+      "context": "unpoller",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "pve-exporter",
+      "imageName": "pve-exporter",
+      "context": "pve-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "node-exporter",
+      "imageName": "node-exporter",
+      "context": "node-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "postgres-exporter",
+      "imageName": "postgres-exporter",
+      "context": "postgres-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "nginx-exporter",
+      "imageName": "nginx-exporter",
+      "context": "nginx-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
     }
   ]
 }
