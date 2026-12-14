@@ -21,7 +21,7 @@ NGINX Prometheus exporter 1.5.4 oficial, fixado por digest.
 | Imagem | `lzocateli/nginx-exporter:1.5.4-v1` |
 | Imagem base | `nginx/nginx-prometheus-exporter:1.5.4` (fixada por digest) |
 | Plataformas | `linux/amd64` |
-| Usuário padrão | imagem base (`nobody`) |
+| Usuário padrão | `1001:1001` |
 | Entry point | `/usr/bin/nginx-prometheus-exporter` |
 | Porta | `9113/tcp` |
 | Código-fonte | `https://github.com/lzocateli/containers/tree/main/nginx-exporter` |

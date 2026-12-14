@@ -21,8 +21,8 @@ UniFi Poller 5.12.0 oficial, fixado por digest, para exportar métricas do UniFi
 | Imagem | `lzocateli/unpoller:5.12.0-v1` |
 | Imagem base | `ghcr.io/unpoller/unpoller:v5.12.0` (fixada por digest) |
 | Plataformas | `linux/amd64` |
-| Usuário padrão | imagem base (`0`) |
-| Entry point | `/image` |
+| Usuário padrão | `65534:65534` (`nobody`) |
+| Entry point | `/usr/bin/unpoller` |
 | Porta | `9130/tcp` |
 | Código-fonte | `https://github.com/lzocateli/containers/tree/main/unpoller` |
 | Upstream | `https://github.com/unpoller/unpoller` |
@@ -56,7 +56,7 @@ Processo único em primeiro plano. Verifique a saúde com `GET http://<host>:913
 - Base oficial fixada por digest; atualize o digest a cada nova versão upstream.
 - Em Podman rootless, mapeie volumes com `:z` ou `:Z` conforme o compartilhamento.
 - A partir da v3, o UniFi Poller requer UniFi Network 10.x e alguns nomes de métricas mudaram; revise dashboards e alertas ao migrar da série 2.x.
-- Mantenha a senha do usuário somente leitura em `UP_UNIFI_DEFAULT_PASS` no env file, fora do Git.
+- O `up.conf` deve ser legível por `nobody`. Mantenha a senha do usuário somente leitura em `UP_UNIFI_DEFAULT_PASS` no env file, fora do Git.
 
 ## Build local
 

@@ -8,3 +8,5 @@ LABEL org.opencontainers.image.title="lzocateli/unpoller" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/unpoller" \
       org.opencontainers.image.url="https://github.com/unpoller/unpoller" \
       org.opencontainers.image.version="5.12.0-v1"
+
+USER 65534:65534

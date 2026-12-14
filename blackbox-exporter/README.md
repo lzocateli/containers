@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 ![Build](https://img.shields.io/badge/build-validado-success)
 
-Blackbox exporter 0.30.0 oficial, fixado por digest, executando como `root` do contêiner para permitir sondas ICMP com `--cap-add=NET_RAW`.
+Blackbox exporter 0.30.0 oficial, fixado por digest, executando como `nobody`; sondas ICMP usam socket sem privilégio liberado por `ping_group_range`.
 
 ## Referência da imagem
 
@@ -21,7 +21,7 @@ Blackbox exporter 0.30.0 oficial, fixado por digest, executando como `root` do c
 | Imagem | `lzocateli/blackbox-exporter:0.30.0-v1` |
 | Imagem base | `quay.io/prometheus/blackbox-exporter:v0.30.0` (fixada por digest) |
 | Plataformas | `linux/amd64` |
-| Usuário padrão | `root` (ver Segurança) |
+| Usuário padrão | `65534:65534` (`nobody`) |
 | Entry point | `/bin/blackbox_exporter` |
 | Porta | `9115/tcp` |
 | Código-fonte | `https://github.com/lzocateli/containers/tree/main/blackbox-exporter` |
@@ -30,7 +30,7 @@ Blackbox exporter 0.30.0 oficial, fixado por digest, executando como `root` do c
 ## Início rápido
 
 ```bash
-docker run -d --name blackbox-exporter -p 9115:9115 --cap-add=NET_RAW \
+docker run -d --name blackbox-exporter -p 9115:9115 --sysctl "net.ipv4.ping_group_range=65534 65534" \
   -v "$PWD/blackbox:/etc/blackbox_exporter:ro" \
   lzocateli/blackbox-exporter:0.30.0-v1 \
   --config.file=/etc/blackbox_exporter/blackbox.yml
@@ -56,7 +56,9 @@ Processo único em primeiro plano. Verifique a saúde com `GET http://<host>:911
 
 - Base oficial fixada por digest; atualize o digest a cada nova versão upstream.
 - Em Podman rootless, mapeie volumes com `:z` ou `:Z` conforme o compartilhamento.
-- Em Podman rootless, o `root` do contêiner é mapeado para o usuário sem privilégio do host.
+- Não use `--cap-add=NET_RAW`: o ICMP sem privilégio só precisa do sysctl `net.ipv4.ping_group_range` incluindo o GID 65534.
+- O `blackbox.yml` deve ser legível por `nobody`.
+- Módulos ICMP com `dont_fragment: true` exigem raw socket e não funcionam nesse modo.
 
 ## Build local
 
@@ -107,4 +109,4 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
-- `0.30.0-v1`: primeira versão neste repositório, com blackbox exporter 0.30.0.
+- `0.30.0-v1`: primeira versão neste repositório, com blackbox exporter 0.30.0 sem root.

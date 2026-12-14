@@ -8,3 +8,5 @@ LABEL org.opencontainers.image.title="lzocateli/nginx-exporter" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/nginx-exporter" \
       org.opencontainers.image.url="https://github.com/nginx/nginx-prometheus-exporter" \
       org.opencontainers.image.version="1.5.4-v1"
+
+USER 1001:1001

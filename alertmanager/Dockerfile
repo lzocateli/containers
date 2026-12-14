@@ -18,7 +18,7 @@ RUN tar -xzf /tmp/alertmanager.tar.gz --strip-components=1 \
     && test -f ui/app/dist/mantine/index.html.gz
 
 ARG VERSION_PKG=github.com/prometheus/common/version
-RUN go get golang.org/x/net@v0.62.0 \
+RUN go mod edit -require=golang.org/x/net@v0.62.0 \
     && go mod tidy \
     && go mod verify \
     && for bin in alertmanager amtool; do \
@@ -28,7 +28,7 @@ RUN go get golang.org/x/net@v0.62.0 \
                 -X ${VERSION_PKG}.Revision=v0.35.1-lzocateli-v1 \
                 -X ${VERSION_PKG}.Branch=HEAD \
                 -X ${VERSION_PKG}.BuildUser=lzocateli/containers" \
-            -o /out/$bin ./cmd/$bin; \
+            -o "/out/${bin}" "./cmd/${bin}"; \
     done
 
 # prom/alertmanager:v0.35.1
