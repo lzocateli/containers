@@ -1,13 +1,13 @@
 services:
   listmonk:
-    image: lzocateli/listmonk:v6.0.0
+    image: lzocateli/listmonk:6.2.0-v1
     container_name: blog-listmonk
     restart: unless-stopped
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
     environment:
       TZ: America/Sao_Paulo
-    command: ["sh", "-c", "./listmonk --install --idempotent --yes --config '' && ./listmonk --config ''"]
+      LISTMONK_db__password: ${LISTMONK_DB_PASSWORD:?Configure a senha do PostgreSQL}
     volumes:
       - ./config.toml:/listmonk/config.toml:ro
     depends_on:

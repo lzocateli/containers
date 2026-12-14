@@ -1,0 +1,7 @@
+# Somente o Dockerfile e a configuração pública participam do build.
+*
+!Dockerfile
+!config.toml
+.git
+.env
+.env.*
