@@ -21,7 +21,7 @@ empacotados são os da mesma versão oficial.
 | Item | Valor |
 | --- | --- |
 | Tag imutável | `lzocateli/listmonk:6.2.0-v1` |
-| Runtime | Alpine Linux 3.24.3, `linux/amd64` |
+| Runtime | Alpine Linux 3.24 (base 3.24.3 atualizada no build), `linux/amd64` |
 | Processo | `docker-entrypoint.sh ./listmonk` em `/listmonk` |
 | Usuário | `root` por padrão para preservar o bootstrap do entrypoint; `PUID`/`PGID` permitem baixar privilégios antes de executar a aplicação |
 | Porta | `9000/tcp`; use proxy reverso com TLS para acesso externo |
@@ -96,8 +96,8 @@ aprovação de `container-release`; confirme o digest no Docker Hub após o push
 
 - [Listmonk v6.2.0 e licença AGPL](https://github.com/knadh/listmonk/tree/v6.2.0).
   O [Dockerfile](https://github.com/lzocateli/containers/blob/main/blog-listmonk/Dockerfile)
-  fixa a fonte e as bases por digest. O `go.mod` trava os módulos da recompilação;
-  `go.sum.security` complementa o `go.sum` upstream com os checksums dos módulos atualizados.
+  fixa a fonte e as bases por digest; `go.mod` e `go.sum` registram as versões e os
+  checksums dos módulos usados para recompilar essa fonte.
 - [Alpine Linux](https://alpinelinux.org/) e [Go](https://go.dev/) e suas dependências
   mantêm as respectivas licenças upstream. O Go é usado somente no estágio de build.
 - A licença MIT cobre apenas o conteúdo original deste repositório; consulte

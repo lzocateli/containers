@@ -8,10 +8,9 @@ WORKDIR /src
 ADD --checksum=sha256:52119464c87ed71a60d46f7097ddb304967d344fc1954769388a1e2d764b659b \
     https://codeload.github.com/knadh/listmonk/tar.gz/ef0a75872463f10a4848af6c547d1c057405453a /tmp/listmonk.tar.gz
 RUN tar -xzf /tmp/listmonk.tar.gz --strip-components=1
-COPY go.mod go.sum.security ./
+COPY go.mod go.sum ./
 
-RUN cat go.sum.security >> go.sum \
-    && go mod download \
+RUN go mod download \
     && go mod verify \
     && go build -mod=readonly -trimpath \
         -ldflags="-s -w -X main.versionString=v6.2.0 -X 'main.buildString=v6.2.0 (6.2.0-v1)'" \

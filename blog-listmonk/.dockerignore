@@ -3,7 +3,7 @@
 !Dockerfile
 !config.toml
 !go.mod
-!go.sum.security
+!go.sum
 .git
 .env
 .env.*
