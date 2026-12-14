@@ -114,7 +114,8 @@
       "dockerfile": "Dockerfile",
       "platforms": ["linux/amd64"],
       "scanPlatform": "linux/amd64",
-      "validation": "build"
+      "validation": "build",
+      "smokeTest": "scripts/smoke-test.sh"
     },
     {
       "id": "devops",

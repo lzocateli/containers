@@ -48,3 +48,6 @@ docker-compose*.yaml
 .vscode/
 .idea/
 .DS_Store
+
+# Scripts de validação executados fora da imagem
+scripts/

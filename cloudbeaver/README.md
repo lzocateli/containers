@@ -4,6 +4,35 @@ Imagem baseada em `dbeaver/cloudbeaver:26.1.4` com o driver JDBC do Snowflake (`
 
 **Registry:** `lzocateli/cloudbeaver`
 
+### Correções de segurança aplicadas
+
+O Dockerfile aplica `apt-get upgrade` e atualiza dependências Java com CVE corrigível:
+
+| Componente | Base → imagem | Como |
+|---|---|---|
+| BouncyCastle (`bcprov`, `bcpkix`, `bcutil`, `bcpg`) | 1.84 → 1.85 | Conteúdo trocado mantendo `server/plugins/bc*_1.84.0.jar` |
+| Guava (bundle OSGi) | 33.6.0 → 33.7.2 | Conteúdo trocado mantendo `com.google.guava_33.6.0.jre.jar` |
+| Driver ClickHouse: guava, lz4-java, httpcore5(-h2) | 33.5.0 / 1.10.1 / 5.3.6 → 33.7.2 / 1.11.4 / 5.4.4 | Jars substituídos em `drivers/clickhouse_com` |
+
+O Equinox carrega os bundles pelo nome registrado em `server/configuration/config.ini`, e
+bundles de diretório usam `Bundle-ClassPath` com nomes fixos. Por isso, **não renomeie jars**
+de `server/plugins` nem substitua jars dentro de bundles de diretório (ex.: `jetty-security`
+na 26.1.4 gerava `ClassNotFoundException org.eclipse.jetty.security.SecurityHandler`).
+Os quatro jars do BouncyCastle precisam subir juntos: `bcpkix`/`bcutil`/`bcpg` importam
+o `bcprov` na faixa `[versão, próxima minor)`.
+
+Risco residual conhecido: Guava 32.1.2 embutido em `graphql-java-22.2.jar`
+(`org.jkiss.bundle.graphql`), HIGH sem correção possível sem novo upstream do CloudBeaver.
+
+### Smoke test
+
+```bash
+bash cloudbeaver/scripts/smoke-test.sh --image lzocateli/cloudbeaver:26.1.4-v1
+```
+
+Sobe a imagem com workspace vazio, exige HTTP 200 na porta 8978 e falha se a inicialização
+registrar `ClassNotFoundException`.
+
 ---
 
 ## 1. Pré-requisitos
@@ -28,7 +57,7 @@ Execute a partir da pasta `containers/cloudbeaver/`:
 
 ```powershell
 $IMAGE = "lzocateli/cloudbeaver"
-$TAG   = "26.1.4"
+$TAG   = "26.1.4-v1"
 
 docker build `
     --platform linux/amd64 `
@@ -91,7 +120,7 @@ nslookup blog.zocate.li
 
 ```powershell
 $IMAGE = "lzocateli/cloudbeaver"
-$TAG   = "26.1.4"
+$TAG   = "26.1.4-v1"
 
 # Garante que o path está definido (fallback se a variável de ambiente não existir)
 $WORKSPACE = if ($env:DBEAVER_WORKSPACE) { $env:DBEAVER_WORKSPACE } else { "$env:USERPROFILE\cloudbeaver\workspace" }
@@ -126,7 +155,7 @@ Parâmetros para o pipeline de build corporativo:
 | Parâmetro | Valor |
 |---|---|
 | Nome da imagem | `cloudbeaver` |
-| Tag | `26.1.4` |
+| Tag | `26.1.4-v1` |
 | Repositório | `lzocateli/containers` |
 | Caminho do Dockerfile | `containers/cloudbeaver` |
 | Build args | `--build-arg Env_HttpProxy=proxy.xxx.com:80 --build-arg Env_NoProxy=dominio.com` |
