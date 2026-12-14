@@ -1,6 +1,6 @@
-FROM listmonk/listmonk:v6.2.0@sha256:3089042a786beddb096410da3818b98ce9fe35bdc0a4ad4550f92be674b17291 AS upstream
+FROM listmonk/listmonk:v6.2.0@sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286 AS upstream
 
-FROM golang:1.26.12-alpine@sha256:a413fa9a8bae6e26af1a4dd481cb0bad8ed842fc9570aeaf0fc92db5b760b68d AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src
@@ -25,7 +25,7 @@ RUN /tmp/stuffbin -a unstuff -in /tmp/upstream-listmonk -out /tmp/assets.zip \
     && cd /tmp/assets \
     && /tmp/stuffbin -a stuff -in /tmp/listmonk -out /out/listmonk ./*
 
-FROM alpine:3.24.3@sha256:c26612752c78b18faacd63c7d50f4592c2e7b0f25e0e20e82bd74e465c57ab0d AS runtime
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 LABEL org.opencontainers.image.title="Listmonk para zocate.li" \
       org.opencontainers.image.description="Listmonk v6.2.0 recompilado com dependencias de seguranca atualizadas" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \
