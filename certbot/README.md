@@ -248,5 +248,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 | Tag | Alteração |
 | --- | --- |
-| `5.11.0-v1` | Atualização da base para `certbot/dns-cloudflare:v5.11.0`; tag imutável com sufixo `-vN` exigido pelo workflow de publicação |
+| `5.11.0-v1` | Atualização da base para `certbot/dns-cloudflare:v5.11.0`; `apk upgrade` (busybox CVE-2026-140044) e remoção do pip não usado em runtime (CVE-2025-47273 no `pkg_resources` embutido); tag imutável com sufixo `-vN` exigido pelo workflow de publicação |
 | `5.7.0` | Atualização da base para `certbot/dns-cloudflare:v5.7.0`; adição de labels OCI, `.gitignore` e `.dockerignore` |
