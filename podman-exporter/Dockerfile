@@ -1,4 +1,4 @@
-FROM golang:1.26.12-alpine@sha256:a413fa9a8bae6e26af1a4dd481cb0bad8ed842fc9570aeaf0fc92db5b760b68d AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src
@@ -21,7 +21,7 @@ RUN go mod download \
             -X '${EXPORTER_PKG}.buildBranch=v1.21.2-v1'" \
         -o /out/podman_exporter .
 
-FROM quay.io/prometheus/busybox:latest@sha256:d3412f772be30402dfdb73aa851df04685c3212a64145f4fc3efed8ed6b060e2
+FROM quay.io/prometheus/busybox:latest@sha256:0925585e262ddf091472e8c6b16463d9e551e8b6419a7e233328ebeecd235430
 LABEL org.opencontainers.image.title="Prometheus Podman exporter para o homelab" \
       org.opencontainers.image.description="prometheus-podman-exporter v1.21.2 recompilado com dependencias de seguranca atualizadas" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \
