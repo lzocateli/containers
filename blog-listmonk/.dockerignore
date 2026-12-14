@@ -1,0 +1,9 @@
+# Somente os arquivos necessários participam do build.
+*
+!Dockerfile
+!config.toml
+!go.mod
+!go.sum
+.git
+.env
+.env.*
