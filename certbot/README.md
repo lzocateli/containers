@@ -6,8 +6,8 @@ SPDX-License-Identifier: MIT
 # Certbot DNS Cloudflare
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fcertbot--dns--cloudflare-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-5.7.0-2E7D32)
-![Base](https://img.shields.io/badge/base-certbot%2Fdns--cloudflare%3Av5.7.0-555555?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/version-5.11.0--v1-2E7D32)
+![Base](https://img.shields.io/badge/base-certbot%2Fdns--cloudflare%3Av5.11.0-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 ![Build](https://img.shields.io/badge/build-BuildKit-success)
@@ -18,8 +18,8 @@ Certbot com o plugin `certbot-dns-cloudflare` para emissão e renovação automa
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/certbot-dns-cloudflare:5.7.0` |
-| Imagem base | `certbot/dns-cloudflare:v5.7.0` |
+| Imagem | `lzocateli/certbot-dns-cloudflare:5.11.0-v1` |
+| Imagem base | `certbot/dns-cloudflare:v5.11.0` |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `root` (exigido pelo certbot para gravação dos certificados) |
 | Entry point | `certbot` (herdado da imagem base) |
@@ -31,7 +31,7 @@ Certbot com o plugin `certbot-dns-cloudflare` para emissão e renovação automa
 
 ### Incluído
 
-- Certbot 5.7.0 com CLI completa;
+- Certbot 5.11.0 com CLI completa;
 - Plugin `certbot-dns-cloudflare` para desafio DNS-01;
 - Labels OCI adicionadas pelo wrapper `lzocateli/certbot-dns-cloudflare`.
 
@@ -46,8 +46,8 @@ Certbot com o plugin `certbot-dns-cloudflare` para emissão e renovação automa
 ## Início rápido
 
 ```bash
-docker pull lzocateli/certbot-dns-cloudflare:5.7.0
-docker run --rm lzocateli/certbot-dns-cloudflare:5.7.0 --version
+docker pull lzocateli/certbot-dns-cloudflare:5.11.0-v1
+docker run --rm lzocateli/certbot-dns-cloudflare:5.11.0-v1 --version
 ```
 
 ## Emissão de certificado
@@ -67,7 +67,7 @@ docker run --rm \
   -v /userapps/certs:/etc/letsencrypt:z \
   -v /userapps/certs/_logs:/var/log/letsencrypt:z \
   -v /caminho/local/.secrets/certbot/cloudflare.ini:/root/.secrets/certbot/cloudflare.ini:ro,z \
-  lzocateli/certbot-dns-cloudflare:5.7.0 \
+  lzocateli/certbot-dns-cloudflare:5.11.0-v1 \
     certonly \
     --noninteractive \
     --dns-cloudflare \
@@ -94,7 +94,7 @@ Exemplo de execução pontual integrada a um stack Compose:
 ```yaml
 services:
   certbot:
-    image: lzocateli/certbot-dns-cloudflare:5.7.0
+    image: lzocateli/certbot-dns-cloudflare:5.11.0-v1
     volumes:
       - /userapps/certs:/etc/letsencrypt:z
       - /userapps/certs/_logs:/var/log/letsencrypt:z
@@ -151,7 +151,7 @@ Para renovação automática, configure um cron job ou systemd timer no host que
 Exemplo de cron para renovação:
 
 ```cron
-0 3 * * 1,4 docker run --rm -v /userapps/certs:/etc/letsencrypt:z -v /userapps/certs/_logs:/var/log/letsencrypt:z -v /caminho/.secrets/certbot/cloudflare.ini:/root/.secrets/certbot/cloudflare.ini:ro,z lzocateli/certbot-dns-cloudflare:5.7.0 renew --quiet
+0 3 * * 1,4 docker run --rm -v /userapps/certs:/etc/letsencrypt:z -v /userapps/certs/_logs:/var/log/letsencrypt:z -v /caminho/.secrets/certbot/cloudflare.ini:/root/.secrets/certbot/cloudflare.ini:ro,z lzocateli/certbot-dns-cloudflare:5.11.0-v1 renew --quiet
 ```
 
 ## Segurança
@@ -175,14 +175,14 @@ Para validar o fluxo sem consumir os limites de rate da Let's Encrypt, acrescent
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/certbot-dns-cloudflare:5.7.0 certbot
+docker build --pull --tag lzocateli/certbot-dns-cloudflare:5.11.0-v1 certbot
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `5.7.0` | Imutável | Certbot 5.7.0 + plugin dns-cloudflare | Produção |
+| `5.11.0-v1` | Imutável | Certbot 5.11.0 + plugin dns-cloudflare | Produção |
 
 Não há política para `latest`. Atualize a tag na composição e valide a renovação antes do rollout.
 
@@ -192,15 +192,15 @@ Antes da publicação, confirme:
 
 - `.gitignore` e `.dockerignore` presentes e bloqueando `.secrets/` e `*.ini`;
 - build sem erros com BuildKit;
-- smoke test: `docker run --rm lzocateli/certbot-dns-cloudflare:5.7.0 --version`;
-- inspeção dos labels OCI: `docker inspect lzocateli/certbot-dns-cloudflare:5.7.0 --format '{{json .Config.Labels}}'`;
+- smoke test: `docker run --rm lzocateli/certbot-dns-cloudflare:5.11.0-v1 --version`;
+- inspeção dos labels OCI: `docker inspect lzocateli/certbot-dns-cloudflare:5.11.0-v1 --format '{{json .Config.Labels}}'`;
 - emissão de certificado de staging (`--test-cert`) com domínio de teste antes da publicação.
 
 ```bash
 docker buildx build --check --file certbot/Dockerfile certbot
-docker build --pull --tag lzocateli/certbot-dns-cloudflare:5.7.0 certbot
-docker run --rm lzocateli/certbot-dns-cloudflare:5.7.0 --version
-docker inspect lzocateli/certbot-dns-cloudflare:5.7.0 --format '{{json .Config.Labels}}'
+docker build --pull --tag lzocateli/certbot-dns-cloudflare:5.11.0-v1 certbot
+docker run --rm lzocateli/certbot-dns-cloudflare:5.11.0-v1 --version
+docker inspect lzocateli/certbot-dns-cloudflare:5.11.0-v1 --format '{{json .Config.Labels}}'
 ```
 
 ## Publicação
@@ -209,7 +209,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `certbot`;
 - `image_name`: `certbot-dns-cloudflare`;
-- `image_tag`: `5.7.0`;
+- `image_tag`: `5.11.0-v1`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
@@ -239,7 +239,7 @@ Mantenha backup do diretório `/etc/letsencrypt` do host — ele contém as chav
 | Componente | Versão | Licença | Fonte |
 | --- | --- | --- | --- |
 | Conteúdo original deste repositório | Atual | MIT | `https://github.com/lzocateli/containers` |
-| certbot | 5.7.0 | Apache-2.0 | `https://github.com/certbot/certbot` |
+| certbot | 5.11.0 | Apache-2.0 | `https://github.com/certbot/certbot` |
 | certbot-dns-cloudflare | incluído | Apache-2.0 | `https://github.com/certbot/certbot` |
 
 O badge MIT descreve somente o conteúdo original deste repositório. A imagem inclui componentes de terceiros que permanecem sujeitos aos termos e avisos de suas fontes. Consulte a [política de licenciamento](https://github.com/lzocateli/containers/blob/main/LICENSING.md), preserve as atribuições upstream e verifique também os avisos distribuídos dentro da imagem.
@@ -248,4 +248,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 | Tag | Alteração |
 | --- | --- |
+| `5.11.0-v1` | Atualização da base para `certbot/dns-cloudflare:v5.11.0`; tag imutável com sufixo `-vN` exigido pelo workflow de publicação |
 | `5.7.0` | Atualização da base para `certbot/dns-cloudflare:v5.7.0`; adição de labels OCI, `.gitignore` e `.dockerignore` |

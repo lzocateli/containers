@@ -6,20 +6,20 @@ SPDX-License-Identifier: MIT
 # lzocateli/mariadb
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fmariadb-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-11.4.11--ubi9-2E7D32)
-![Base](https://img.shields.io/badge/base-mariadb%3A11.4.11--ubi9-555555?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/version-11.8.10--ubi9--v1-2E7D32)
+![Base](https://img.shields.io/badge/base-mariadb%3A11.8.10--ubi9-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64%2Clinux%2Farm64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 ![Build](https://img.shields.io/badge/build-validado-success)
 
-Imagem MariaDB 11.4.11 para uso em bancos de dados persistentes em ambientes locais, desenvolvimento e homelab. A imagem usa a variante oficial `mariadb:11.4.11-ubi9`, mantendo o contrato de runtime e o diretório de dados compatíveis com bind mounts e volumes nomeados.
+Imagem MariaDB 11.8.10 para uso em bancos de dados persistentes em ambientes locais, desenvolvimento e homelab. A imagem usa a variante oficial `mariadb:11.8.10-ubi9`, mantendo o contrato de runtime e o diretório de dados compatíveis com bind mounts e volumes nomeados.
 
 ## Referência da imagem
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/mariadb:11.4.11-ubi9` |
-| Imagem base | `mariadb:11.4.11-ubi9` |
+| Imagem | `lzocateli/mariadb:11.8.10-ubi9-v1` |
+| Imagem base | `mariadb:11.8.10-ubi9` |
 | Plataformas | `linux/amd64`, `linux/arm64` |
 | Usuário padrão | `mysql` |
 | Entry point | `docker-entrypoint.sh` (script oficial do MariaDB) |
@@ -31,7 +31,7 @@ Imagem MariaDB 11.4.11 para uso em bancos de dados persistentes em ambientes loc
 
 ### Incluído
 
-- MariaDB 11.4.11 em imagem baseada em UBI 9.
+- MariaDB 11.8.10 em imagem baseada em UBI 9.
 - Variáveis de inicialização do container oficial do MariaDB.
 - Suporte a persistência de dados em `/var/lib/mysql`.
 - Porta TCP 3306 exposta para uso no host ou em redes internas.
@@ -45,7 +45,7 @@ Imagem MariaDB 11.4.11 para uso em bancos de dados persistentes em ambientes loc
 ## Início rápido
 
 ```bash
-docker pull lzocateli/mariadb:11.4.11-ubi9
+docker pull lzocateli/mariadb:11.8.10-ubi9-v1
 docker run --rm --name mariadb \
   --publish 127.0.0.1:3306:3306 \
   --env MARIADB_DATABASE=appdb \
@@ -53,7 +53,7 @@ docker run --rm --name mariadb \
   --env MARIADB_PASSWORD=change-me \
   --env MARIADB_ROOT_PASSWORD=change-me \
   --volume /srv/mariadb:/var/lib/mysql \
-  lzocateli/mariadb:11.4.11-ubi9
+  lzocateli/mariadb:11.8.10-ubi9-v1
 ```
 
 ## Docker Compose
@@ -61,7 +61,7 @@ docker run --rm --name mariadb \
 ```yaml
 services:
   mariadb:
-    image: lzocateli/mariadb:11.4.11-ubi9
+    image: lzocateli/mariadb:11.8.10-ubi9-v1
     restart: unless-stopped
     ports:
       - "127.0.0.1:3306:3306"
@@ -111,7 +111,7 @@ A imagem usa o entrypoint oficial do MariaDB e executa a inicialização do banc
 
 ## Segurança
 
-A variante Ubuntu e a variante UBI 9 `mariadb:11.4.11-ubi9` publicam `/usr/local/bin/gosu` compilado com Go `v1.24.6`, que falha no gate CRITICAL corrigivel do Trivy por causa da `CVE-2025-68121`. O Dockerfile recompila o gosu oficial `1.19` com Go `1.25.7` e o copia para a imagem final, mantendo o entrypoint MariaDB oficial.
+A variante Ubuntu e a variante UBI 9 `mariadb:11.4.11-ubi9` publicavam `/usr/local/bin/gosu` compilado com Go `v1.24.6`, que falha no gate CRITICAL corrigivel do Trivy por causa da `CVE-2025-68121`. O Dockerfile recompila o gosu oficial `1.19` com Go `1.27.5` e o copia para a imagem final, mantendo o entrypoint MariaDB oficial.
 
 Quando uma imagem oficial MariaDB futura trouxer o gosu compilado com uma versao corrigida da stdlib, testar a remocao do estagio `gosu-builder` e do `COPY --from` nas variantes Ubuntu e UBI 9. A imagem oficial deve ser preferida novamente se o resultado permanecer verde e o smoke test confirmar o mesmo contrato.
 
@@ -126,7 +126,7 @@ Quando uma imagem oficial MariaDB futura trouxer o gosu compilado com uma versao
 ```bash
 docker build \
   --pull \
-  --tag lzocateli/mariadb:11.4.11-ubi9 \
+  --tag lzocateli/mariadb:11.8.10-ubi9-v1 \
   .
 ```
 
@@ -135,7 +135,7 @@ Para múltiplas plataformas:
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  --tag lzocateli/mariadb:11.4.11-ubi9 \
+  --tag lzocateli/mariadb:11.8.10-ubi9-v1 \
   .
 ```
 
@@ -143,7 +143,7 @@ docker buildx build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `11.4.11-ubi9` | Imutável | MariaDB 11.4.11 em UBI 9 | Produção e ambientes estáveis |
+| `11.8.10-ubi9-v1` | Imutável | MariaDB 11.8.10 em UBI 9 | Produção e ambientes estáveis |
 
 A política de release desta imagem é manter tags imutáveis e documentadas. Alterações de configuração do runtime ou necessidade de compatibilidade exigem revisão do README e do contrato da imagem.
 
@@ -171,9 +171,9 @@ Use **Actions > Publicar imagem de container > Run workflow** e informe:
 
 - `context_path`: `mariadb`;
 - `image_name`: `mariadb`;
-  - `image_tag`: `11.4.11-ubi9`;
+  - `image_tag`: `11.8.10-ubi9-v1`;
 - `dockerfile`: `Dockerfile`;
-- `platforms`: `linux/amd64,linux/arm64`.
+- `platforms`: `linux/amd64`.
 
 O workflow publica no Docker Hub e pode sincronizar este README como descrição completa.
 
@@ -181,6 +181,7 @@ O workflow publica no Docker Hub e pode sincronizar este README como descrição
 
 - Monte `/var/lib/mysql` em volume persistente ou bind mount.
 - Acesse o banco localmente em `127.0.0.1:3306` ou via rede interna do host.
+- Ao migrar um volume existente da linha 11.4 para `11.8.10-ubi9-v1`, faça backup antes e execute `mariadb-upgrade` (ou defina `MARIADB_AUTO_UPGRADE=1`) na primeira inicialização.
 - Para backups, faça dump do banco com `mysqldump` ou snapshot do volume persistente.
 - Verifique logs do contêiner ao iniciar ou reiniciar para confirmar que o processo `mysqld` iniciou sem erros.
 
@@ -202,10 +203,11 @@ O workflow publica no Docker Hub e pode sincronizar este README como descrição
 | Componente | Versão | Licença | Fonte |
 | --- | --- | --- | --- |
 | Conteúdo original deste repositório | Atual | MIT | `https://github.com/lzocateli/containers` |
-| Imagem base | `mariadb:11.4.11-ubi9` | MariaDB licensing + UBI image terms | `https://hub.docker.com/_/mariadb` |
+| Imagem base | `mariadb:11.8.10-ubi9` | MariaDB licensing + UBI image terms | `https://hub.docker.com/_/mariadb` |
 
 O badge MIT descreve somente o conteúdo original deste repositório. A imagem inclui componentes de terceiros que permanecem sujeitos aos termos e avisos de suas fontes. Consulte a [política de licenciamento](https://github.com/lzocateli/containers/blob/main/LICENSING.md), preserve as atribuições upstream e verifique também os avisos distribuídos dentro da imagem.
 
 ## Histórico de alterações
 
 - 2026-08-19: migração para a variante oficial MariaDB UBI 9 após a falha da variante Ubuntu no gate CRITICAL do Trivy; mantido o plano de reavaliar a variante Ubuntu quando o `gosu` upstream for atualizado.
+- 2026-12-14: base atualizada para `mariadb:11.8.10-ubi9` e gosu recompilado com Go `1.27.5`; publicada a tag imutável `11.8.10-ubi9-v1` (sufixo `-vN` exigido pelo workflow).
