@@ -11,4 +11,4 @@ LABEL org.opencontainers.image.title="Paperless-ngx para o homelab" \
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
-    && uv pip install --system --no-cache "django==5.2.20"
+    && uv pip install --system --no-cache --only-binary :all: "django==5.2.20"

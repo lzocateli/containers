@@ -6,3 +6,5 @@ LABEL org.opencontainers.image.title="n8n para o homelab" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/n8n" \
       org.opencontainers.image.url="https://n8n.io/" \
       org.opencontainers.image.version="2.50.11-v1"
+
+USER node

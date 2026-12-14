@@ -10,10 +10,15 @@ RUN tar -xzf /tmp/exporter.tar.gz --strip-components=1 \
 # go.mod/go.sum locais atualizam podman/v5, grpc e x/net sem alterar o código upstream.
 COPY go.mod go.sum ./
 
+ARG EXPORTER_PKG=github.com/containers/prometheus-podman-exporter/cmd
+
 RUN go mod download \
     && go mod verify \
     && go build -mod=readonly -trimpath --tags "remote containers_image_openpgp" \
-        -ldflags="-s -w -X 'github.com/containers/prometheus-podman-exporter/cmd.buildVersion=1.21.2' -X 'github.com/containers/prometheus-podman-exporter/cmd.buildRevision=dafd810' -X 'github.com/containers/prometheus-podman-exporter/cmd.buildBranch=v1.21.2-v1'" \
+        -ldflags="-s -w \
+            -X '${EXPORTER_PKG}.buildVersion=1.21.2' \
+            -X '${EXPORTER_PKG}.buildRevision=dafd810' \
+            -X '${EXPORTER_PKG}.buildBranch=v1.21.2-v1'" \
         -o /out/podman_exporter .
 
 FROM quay.io/prometheus/busybox:latest@sha256:d3412f772be30402dfdb73aa851df04685c3212a64145f4fc3efed8ed6b060e2
