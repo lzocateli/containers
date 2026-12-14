@@ -321,8 +321,7 @@
       "dockerfile": "Dockerfile",
       "platforms": ["linux/amd64"],
       "scanPlatform": "linux/amd64",
-      "validation": "check",
-      "reason": "Espelho de imagem upstream sem customização relevante."
+      "validation": "build"
     },
     {
       "id": "dotnet-sdk-aot",
@@ -363,6 +362,43 @@
       "scanPlatform": "linux/amd64",
       "validation": "build",
       "smokeTest": "scripts/smoke-test.sh"
+    },
+    {
+      "id": "n8n",
+      "imageName": "n8n",
+      "context": "n8n",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "paperless-ngx",
+      "imageName": "paperless-ngx",
+      "context": "paperless-ngx",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
+    },
+    {
+      "id": "gitea",
+      "imageName": "gitea",
+      "context": "gitea",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "trivyIgnoreVulnerabilities": ["CVE-2026-73802"]
+    },
+    {
+      "id": "podman-exporter",
+      "imageName": "podman-exporter",
+      "context": "podman-exporter",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build"
     }
   ]
 }

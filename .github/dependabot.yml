@@ -40,10 +40,14 @@ updates:
       - /keycloak
       - /mariadb
       - /mssql-server
+      - /n8n
       - /nginx
       - /geoipupdate
+      - /gitea
       - /node
       - /oracle
+      - /paperless-ngx
+      - /podman-exporter
       - /portainer/agent
       - /portainer/linux
       - /portainer/nginx-proxy
