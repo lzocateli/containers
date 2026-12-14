@@ -1,0 +1,6 @@
+# Contexto Docker mínimo: somente o Dockerfile participa do build.
+*
+!Dockerfile
+.git
+.env
+.env.*

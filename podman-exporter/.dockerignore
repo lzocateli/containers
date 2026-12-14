@@ -1,0 +1,8 @@
+# Contexto Docker mínimo: somente arquivos do build.
+*
+!Dockerfile
+!go.mod
+!go.sum
+.git
+.env
+.env.*
