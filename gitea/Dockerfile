@@ -1,4 +1,4 @@
-FROM docker.io/gitea/gitea:1.27.3-rootless@sha256:1c17ecaead42eb3b5391553d8708103a4beb0e86edf5b9ebc1eb269c318845f2
+FROM docker.io/gitea/gitea:28.5.0-rootless@sha256:90653821ae0010ec43d8cc186521dc4a967f24c48b28cece3200468e5409da06
 
 LABEL org.opencontainers.image.title="Gitea rootless para o homelab" \
       org.opencontainers.image.description="Gitea 1.27.3 rootless com pacotes Alpine atualizados" \
