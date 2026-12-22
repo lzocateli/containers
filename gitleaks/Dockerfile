@@ -1,22 +1,29 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.25-alpine@sha256:1e0126852075c9c60731c8ba49088448b91f63e2aed97ca9d1a9791622a05946 AS build
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 
 ARG GITLEAKS_VERSION=v8.30.1
-ARG X_CRYPTO_VERSION=v0.55.0
-ARG X_TEXT_VERSION=v0.41.0
+ARG X_CRYPTO_VERSION=v0.62.0
+ARG X_TEXT_VERSION=v0.45.0
+ARG KLAUSPOST_COMPRESS_VERSION=v1.21.0
 
 WORKDIR /src
 
 RUN apk add --no-cache git \
   && git clone --depth 1 --branch "${GITLEAKS_VERSION}" https://github.com/gitleaks/gitleaks.git . \
   && go get "golang.org/x/crypto@${X_CRYPTO_VERSION}" "golang.org/x/text@${X_TEXT_VERSION}" \
+    "github.com/klauspost/compress@${KLAUSPOST_COMPRESS_VERSION}" \
   && go mod tidy \
   && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X=github.com/zricethezav/gitleaks/v8/version.Version=${GITLEAKS_VERSION}" -o /out/gitleaks . \
   && apk del git
 
-FROM alpine:3.22@sha256:14358309a308569c32bdc37e2e0e9694be33a9d99e68afb0f5ff33cc1f695dce
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS runtime
 
-RUN apk upgrade --no-cache
+# O comando `gitleaks git` executa `git log`; sem o git o scan de historico falha.
+# safe.directory: o repositorio montado pertence ao usuario do host, nao ao root
+# do container, e o git recusaria o clone por "dubious ownership".
+RUN apk upgrade --no-cache \
+  && apk add --no-cache git \
+  && git config --system --add safe.directory '*'
 
 COPY --from=build /out/gitleaks /usr/local/bin/gitleaks
 
@@ -25,8 +32,7 @@ LABEL org.opencontainers.image.title="lzocateli/gitleaks" \
   org.opencontainers.image.source="https://github.com/lzocateli/containers" \
   org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/gitleaks" \
   org.opencontainers.image.url="https://github.com/lzocateli/containers/tree/main/gitleaks" \
-  org.opencontainers.image.version="8.30.1" \
-  org.opencontainers.image.licenses="MIT"
+  org.opencontainers.image.version="8.30.1-v1"
 
 WORKDIR /repo
 
