@@ -27,6 +27,11 @@ RUN cd /tmp \
 	&& rm -f "proxy-addr-${PROXY_ADDR_VERSION}.tgz" \
 	&& npm cache clean --force
 
+# vite e ferramenta de build do frontend (a interface ja vem compilada em dist/) e o
+# servidor nao o importa; a 8.2.2 empacotada tem CVE-2026-140097 e a correcao exige
+# outra versao do rolldown. Removido do runtime.
+RUN rm -rf /usr/local/lib/node_modules/p3x-redis-ui/node_modules/vite
+
 RUN mkdir -p /settings \
 	&& chown 10001:0 /settings \
 	&& chmod 0770 /settings

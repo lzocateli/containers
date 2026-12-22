@@ -165,6 +165,6 @@ O badge MIT descreve somente o conteúdo original deste repositório. O código 
 
 ## Histórico de alterações
 
-- `2026.10.100-r1`: atualiza o P3X Redis UI para 2026.10.100, que corrige `proxy-addr` (CVE-2026-90711), e os pacotes do Debian no build (`perl-base`, CVE-2026-13221); a base já traz npm 11.19, então o patch de npm da `r1` anterior deixa de ser necessário.
+- `2026.10.100-r1`: atualiza o P3X Redis UI para 2026.10.100, que corrige `proxy-addr` (CVE-2026-90711), troca `proxy-addr` 2.0.7 por 2.0.8 (CVE-2026-90711), remove do runtime o `vite` 8.2.2 (ferramenta de build do frontend, CVE-2026-140097) e atualiza os pacotes do Debian no build (`perl-base`, CVE-2026-13221); a base já traz npm 11.19, então o patch de npm da `r1` anterior deixa de ser necessário.
 - `2026.4.3014-r1`: mantém P3X Redis UI 2026.4.3014 e aplica patch de segurança npm 11.18.0 (tar 7.5.19) para mitigar o CVE-2026-59873.
 - `2026.4.3014`: substitui RedisInsight por P3X Redis UI, muda a porta para 7843, persiste configuração em `/settings` e executa como UID `10001`.
