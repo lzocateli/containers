@@ -1,4 +1,4 @@
-ARG REDIS_GUI_BASE_IMAGE=patrikx3/p3x-redis-ui@sha256:e48c3b53d243db9d629edafd7b2f28c19038bd2ce944cfd2e8bf035c8baa3d79
+ARG REDIS_GUI_BASE_IMAGE=docker.io/patrikx3/p3x-redis-ui@sha256:e48c3b53d243db9d629edafd7b2f28c19038bd2ce944cfd2e8bf035c8baa3d79
 FROM ${REDIS_GUI_BASE_IMAGE}
 
 LABEL org.opencontainers.image.title="P3X Redis UI 2026.4.3014-r1" \

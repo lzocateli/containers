@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.27.5-bookworm AS gosu-builder
+FROM docker.io/library/golang:1.27.5-bookworm AS gosu-builder
 
 RUN CGO_ENABLED=0 go install -trimpath -ldflags="-s -w" github.com/tianon/gosu@1.19
 
-FROM mariadb:11.8.10-ubi9
+FROM docker.io/library/mariadb:11.8.10-ubi9
 
 COPY --chmod=0755 --from=gosu-builder /go/bin/gosu /usr/local/bin/gosu
 

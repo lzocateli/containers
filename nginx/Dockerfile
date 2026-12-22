@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 ARG NGINX_VERSION=1.30.9
 
-FROM nginx:${NGINX_VERSION}-alpine AS module-builder
+FROM docker.io/library/nginx:${NGINX_VERSION}-alpine AS module-builder
 
 ARG NGINX_VERSION
 
@@ -30,7 +30,7 @@ RUN cd "nginx-${NGINX_VERSION}" \
         --add-dynamic-module=../ngx_http_geoip2_module-3.4 \
     && make modules
 
-FROM nginx:${NGINX_VERSION}-alpine
+FROM docker.io/library/nginx:${NGINX_VERSION}-alpine
 
 ARG NGINX_VERSION
 

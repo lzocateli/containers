@@ -1,4 +1,4 @@
-ARG VALKEY_BASE_IMAGE=valkey/valkey@sha256:3acc0687f2a2e1091fae6450d7842dd658c941338cf0a873ddd9e14b9e4ea4dd
+ARG VALKEY_BASE_IMAGE=docker.io/valkey/valkey@sha256:3acc0687f2a2e1091fae6450d7842dd658c941338cf0a873ddd9e14b9e4ea4dd
 FROM ${VALKEY_BASE_IMAGE}
 
 LABEL org.opencontainers.image.title="Valkey 9.1.1" \

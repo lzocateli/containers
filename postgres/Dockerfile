@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG POSTGRES_BASE_IMAGE="postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382"
-ARG GOLANG_BASE_IMAGE="golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac"
+ARG POSTGRES_BASE_IMAGE=docker.io/library/postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382
+ARG GOLANG_BASE_IMAGE=docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
 
 FROM ${GOLANG_BASE_IMAGE} AS gosu-build
 

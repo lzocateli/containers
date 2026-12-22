@@ -2,17 +2,17 @@
 # Parâmetros de build, exemplos de uso e contrato da imagem:
 # veja README.md desta pasta.
 
-ARG BASE_IMAGE=nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04
+ARG BASE_IMAGE=docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04
 ARG NODE_VERSION=24.15.0
 ARG TERRAFORM_VERSION=1.15.8
 
-FROM node:${NODE_VERSION}-bookworm AS node-runtime
-FROM hashicorp/terraform:${TERRAFORM_VERSION} AS terraform-runtime
+FROM docker.io/library/node:${NODE_VERSION}-bookworm AS node-runtime
+FROM docker.io/hashicorp/terraform:${TERRAFORM_VERSION} AS terraform-runtime
 
 FROM ${BASE_IMAGE}
 
 # ---- Re-declara ARGs após FROM (necessário para uso nos RUN abaixo) ---------
-ARG BASE_IMAGE=nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04
+ARG BASE_IMAGE=docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04
 ARG NODE_VERSION=24.15.0
 ARG NPM_VERSION=12.0.2
 ARG TERRAFORM_VERSION=1.15.8

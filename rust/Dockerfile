@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG RUST_IMAGE="rust:1.99.1-slim-bookworm@sha256:f2c004e3d2d8b547e8cf7ffbc29205385f4e71d23e53e4e383065db5e9f822cd"
+ARG RUST_IMAGE=docker.io/library/rust:1.99.1-slim-bookworm@sha256:f2c004e3d2d8b547e8cf7ffbc29205385f4e71d23e53e4e383065db5e9f822cd
 
 FROM ${RUST_IMAGE} AS build
 

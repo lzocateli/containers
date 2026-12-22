@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG NODE_BASE_IMAGE=lzocateli/node:24.22.1-bookworm-v1
+ARG NODE_BASE_IMAGE=docker.io/lzocateli/node:24.22.1-bookworm-v1
 ARG NODE_VERSION=24.22.1
 ARG ANGULAR_CLI_VERSION=22.2.4
 

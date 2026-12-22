@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG NODE_IMAGE="lzocateli/node:24.22.1-bookworm-v1@sha256:56a1716449d2054cf58c69d2365986be75260fb85e7b4a251e08e26a3ebc2c80"
+ARG NODE_IMAGE=docker.io/lzocateli/node:24.22.1-bookworm-v1@sha256:56a1716449d2054cf58c69d2365986be75260fb85e7b4a251e08e26a3ebc2c80
 
 FROM ${NODE_IMAGE} AS runtime
 

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG BASE_IMAGE=lzocateli/nginx:1.28.0-bookworm
+ARG BASE_IMAGE=docker.io/lzocateli/nginx:1.28.0-bookworm
 
 FROM ${BASE_IMAGE}
 

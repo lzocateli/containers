@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM gvenzl/oracle-free:23-slim
+FROM docker.io/gvenzl/oracle-free:23-slim
 
 LABEL org.opencontainers.image.title="lzocateli/oracle" \
 	org.opencontainers.image.description="Oracle Database Free 23c para uso em contêineres." \
