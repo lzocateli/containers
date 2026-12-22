@@ -92,6 +92,14 @@ version_output="$("$ENGINE" run --rm --read-only "$image_ref" version)"
 [[ "$version_output" =~ ^hugo\ v[0-9]+\.[0-9]+\.[0-9]+ ]] || fail "versão Hugo inesperada: $version_output"
 [[ "$version_output" == *"extended"* ]] || fail "a edição Hugo Extended é obrigatória"
 
+# O label de versão (exts-<versão>-dev.<commit>-vN) precisa descrever o Hugo empacotado:
+# um digest de base atualizado sem renomear a tag faria o nome mentir sobre o conteúdo.
+image_version="$("$ENGINE" image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$image_ref")"
+if [[ "$image_version" =~ ^exts-([0-9]+\.[0-9]+\.[0-9]+)-dev\.([0-9a-f]{7,})-v[0-9]+$ ]]; then
+  [[ "$version_output" == *"v${BASH_REMATCH[1]}-DEV-${BASH_REMATCH[2]}"* ]] ||
+    fail "label $image_version não corresponde ao Hugo empacotado: $version_output"
+fi
+
 runtime_uid="$("$ENGINE" run --rm --read-only --entrypoint id "$image_ref" -u)"
 runtime_gid="$("$ENGINE" run --rm --read-only --entrypoint id "$image_ref" -g)"
 "$ENGINE" run --rm \
