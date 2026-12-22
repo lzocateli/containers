@@ -1,7 +1,7 @@
 # PostgreSQL com pgvector
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fpostgresql-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-18.4--pgvector0.8.6--bookworm-2E7D32)
+![Version](https://img.shields.io/badge/version-18.4--pgvector0.8.6--bookworm--r1-2E7D32)
 ![Base](https://img.shields.io/badge/base-postgres%3A18.4--bookworm-555555?logo=postgresql&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -15,7 +15,7 @@ O `pgvector` está instalado, mas a extensão `vector` precisa ser habilitada em
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm` |
+| Imagem | `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1` |
 | Imagem base | `postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382` |
 | PostgreSQL | `18.4` |
 | pgvector | `0.8.6` |
@@ -69,13 +69,13 @@ O Docker Compose e o exemplo de configuração estão nas seções [Persistênci
 Baixe a imagem publicada:
 
 ```bash
-docker pull lzocateli/postgresql:18.4-pgvector0.8.6-bookworm
+docker pull lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1
 ```
 
 Ou com Podman:
 
 ```bash
-podman pull lzocateli/postgresql:18.4-pgvector0.8.6-bookworm
+podman pull lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1
 ```
 
 Exemplo mínimo com health check e persistência:
@@ -94,7 +94,7 @@ docker run --name postgresql \
   --health-interval 10s \
   --health-timeout 5s \
   --health-retries 6 \
-  lzocateli/postgresql:18.4-pgvector0.8.6-bookworm
+  lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1
 ```
 
 Confirme a inicialização com `docker inspect --format '{{.State.Health.Status}}' postgresql`.
@@ -246,7 +246,7 @@ O script:
 2. Cria o bind mount de dados e ajusta sua propriedade para o UID/GID do PostgreSQL no namespace rootless.
 3. Monta o diretório `init/` versionado como bootstrap somente leitura.
 4. Remove um contêiner parado com o mesmo nome.
-5. Inicia `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm` com bind mounts para dados, scripts e backups.
+5. Inicia `lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1` com bind mounts para dados, scripts e backups.
 6. Aguarda o health check da imagem, que confirma disponibilidade do database e do servidor PostgreSQL definitivo.
 7. Habilita `vector`, `pg_trgm`, `pgcrypto` e `citext` no database configurado, mesmo quando o diretório externo não contém o script padrão de extensões.
 
@@ -274,7 +274,7 @@ Exemplo de montagem persistente:
 ```yaml
 services:
   db:
-    image: lzocateli/postgresql:18.4-pgvector0.8.6-bookworm
+    image: lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -302,19 +302,20 @@ Execute os comandos a partir deste diretório.
 Build com Docker:
 
 ```bash
-docker build --pull --tag lzocateli/postgresql:18.4-pgvector0.8.6-bookworm .
+docker build --pull --tag lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1 .
 ```
 
 Build com Podman:
 
 ```bash
-podman build --pull --tag lzocateli/postgresql:18.4-pgvector0.8.6-bookworm .
+podman build --pull --tag lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1 .
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `18.4-pgvector0.8.6-bookworm-r1` | Imutável | PostgreSQL 18.4, pgvector 0.8.6 e Debian Bookworm com pacotes de segurança atualizados | Produção |
 | `18.4-pgvector0.8.6-bookworm` | Imutável | PostgreSQL 18.4, pgvector 0.8.6 e Debian Bookworm | Produção |
 | `18.4-pgvector0.8.6-bookworm-rN` | Imutável | Revisão da mesma combinação upstream | Correções da imagem |
 
@@ -328,7 +329,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 | --- | --- |
 | `context_path` | `postgres` |
 | `image_name` | `postgresql` |
-| `image_tag` | `18.4-pgvector0.8.6-bookworm` ou uma revisão imutável |
+| `image_tag` | `18.4-pgvector0.8.6-bookworm-r1` ou uma revisão imutável |
 | `dockerfile` | `Dockerfile` |
 | `platforms` | `linux/amd64` |
 | `update_dockerhub_readme` | `true` |
@@ -346,7 +347,7 @@ docker buildx build --check --file Dockerfile .
 Confirme a versão do PostgreSQL:
 
 ```bash
-docker run --rm --entrypoint psql lzocateli/postgresql:18.4-pgvector0.8.6-bookworm --version
+docker run --rm --entrypoint psql lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1 --version
 ```
 
 Inicie uma instância temporária apenas para validar saúde:
@@ -354,7 +355,7 @@ Inicie uma instância temporária apenas para validar saúde:
 ```bash
 docker run --rm \
   -e POSTGRES_PASSWORD=senha-temporaria-segura \
-  lzocateli/postgresql:18.4-pgvector0.8.6-bookworm
+  lzocateli/postgresql:18.4-pgvector0.8.6-bookworm-r1
 ```
 
 Para uma validação completa, use um diretório temporário do host como bind mount, crie database e usuário, execute um script de inicialização e confirme que os dados permanecem após remover e recriar o contêiner.
@@ -446,6 +447,7 @@ O badge MIT descreve somente o conteúdo original deste repositório. PostgreSQL
 
 | Tag | Alteração observável |
 | --- | --- |
+| `18.4-pgvector0.8.6-bookworm-r1` | Atualiza os pacotes do Debian no build para corrigir CVEs CRITICAL (ex.: `perl`, CVE-2026-13221), com PostgreSQL e libpq travados em 18.4; layout de dados igual. |
 | `18.4-pgvector0.8.6-bookworm` | PostgreSQL 18.4, pgvector 0.8.6, layout persistente do PostgreSQL 18 e health check que distingue o servidor definitivo do bootstrap. |
 
 Novas alterações observáveis devem ser registradas junto da respectiva tag imutável.

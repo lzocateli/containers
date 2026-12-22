@@ -1,4 +1,4 @@
-FROM python:3.12-bookworm
+FROM docker.io/library/python:3.12-bookworm
 
 ARG IMAGE_VERSION=3.12-bookworm
 

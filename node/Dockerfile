@@ -4,7 +4,7 @@ ARG NPM_VERSION=12.2.1
 # undici empacotado no npm 12.2.1 (6.29.0) tem a CVE-2026-109869; corrigida na 6.29.1.
 ARG NPM_UNDICI_VERSION=6.29.1
 
-FROM node:${NODE_VERSION}-bookworm AS runtime
+FROM docker.io/library/node:${NODE_VERSION}-bookworm AS runtime
 
 ARG NODE_VERSION
 ARG NPM_VERSION

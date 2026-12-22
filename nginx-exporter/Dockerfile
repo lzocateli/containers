@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # nginx/nginx-prometheus-exporter:1.5.4
-FROM nginx/nginx-prometheus-exporter@sha256:a29a3292b9b539cdc21fae4d7d143fa337341e5891fd619c328086850b85cfbc
+FROM docker.io/nginx/nginx-prometheus-exporter@sha256:a29a3292b9b539cdc21fae4d7d143fa337341e5891fd619c328086850b85cfbc
 LABEL org.opencontainers.image.title="lzocateli/nginx-exporter" \
       org.opencontainers.image.description="NGINX Prometheus exporter 1.5.4 oficial, fixado por digest" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \

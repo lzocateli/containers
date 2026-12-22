@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # prompve/prometheus-pve-exporter:3.12.0 (Alpine)
-FROM prompve/prometheus-pve-exporter@sha256:e49466559449074596e762dd09c9a76c9be9b6a1ffacf7bc8ceb827169cb180e
+FROM docker.io/prompve/prometheus-pve-exporter@sha256:e49466559449074596e762dd09c9a76c9be9b6a1ffacf7bc8ceb827169cb180e
 LABEL org.opencontainers.image.title="lzocateli/pve-exporter" \
       org.opencontainers.image.description="Prometheus PVE exporter 3.12.0 oficial com pacotes Alpine e Python atualizados no build" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \

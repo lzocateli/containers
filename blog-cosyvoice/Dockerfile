@@ -1,4 +1,11 @@
-FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+FROM docker.io/pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+
+LABEL org.opencontainers.image.title="lzocateli/cosyvoice" \
+  org.opencontainers.image.description="CosyVoice e Whisper sobre PyTorch com CUDA para sintese de voz." \
+  org.opencontainers.image.source="https://github.com/lzocateli/containers" \
+  org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/blog-cosyvoice" \
+  org.opencontainers.image.url="https://github.com/lzocateli/containers/tree/main/blog-cosyvoice" \
+  org.opencontainers.image.version="2.3.1-cuda12.1-cudnn8-runtime"
 
 WORKDIR /app
 
@@ -42,5 +49,5 @@ RUN apt-get purge -y g++ && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
 
 # CosyVoice não é um pacote pip (sem setup.py/pyproject.toml).
 # Basta adicionar ao PYTHONPATH para que os módulos sejam importáveis.
-ENV PYTHONPATH="/opt/CosyVoice/third_party/Matcha-TTS:/opt/CosyVoice${PYTHONPATH:+:${PYTHONPATH}}"
+ENV PYTHONPATH="/opt/CosyVoice/third_party/Matcha-TTS:/opt/CosyVoice"
 

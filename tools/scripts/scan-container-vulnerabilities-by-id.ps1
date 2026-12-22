@@ -263,7 +263,7 @@ $internalBaseCatalogEntry = $null
 
 if ($IncludeInternalBaseScan) {
     foreach ($ref in $fromRefs) {
-        if ($ref -match '^lzocateli/([^:@]+)(?::([^@]+))?') {
+        if ($ref -match '^(?:docker\.io/)?lzocateli/([^:@]+)(?::([^@]+))?') {
             $candidateImageName = $Matches[1]
             $candidateEntry = $catalog.images | Where-Object { $_.imageName -eq $candidateImageName } | Select-Object -First 1
             if ($null -ne $candidateEntry) {

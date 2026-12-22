@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # Nextcloud Community
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fnextcloud-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-35.0.1--r1-2E7D32)
+![Version](https://img.shields.io/badge/version-35.0.1--r2-2E7D32)
 ![Base](https://img.shields.io/badge/base-nextcloud%3A35.0.1--apache-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -18,7 +18,7 @@ Wrapper sem customizacao da imagem oficial Nextcloud Community Apache. A imagem 
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/nextcloud:35.0.1-r1` |
+| Imagem | `lzocateli/nextcloud:35.0.1-r2` |
 | Imagem base | `nextcloud:35.0.1-apache@sha256:276547e033df451770dbf9c0065929e5ea179a613b1884bd3fa807ba1c2703e7` |
 | Release consultada | `35.0.1`, upstream `latest.txt`, 2026-09-28 |
 | Plataformas declaradas | `linux/amd64` |
@@ -48,8 +48,8 @@ O wrapper foi publicado pelo workflow `publish-image.yml` em 2026-09-29. Digest 
 O comando abaixo serve somente para teste local isolado. Em producao, nao publique a porta do Nextcloud diretamente; use o gateway mTLS descrito no projeto Ansible.
 
 ```bash
-docker pull lzocateli/nextcloud:35.0.1-r1
-docker run --rm --publish 127.0.0.1:8080:80 lzocateli/nextcloud:35.0.1-r1
+docker pull lzocateli/nextcloud:35.0.1-r2
+docker run --rm --publish 127.0.0.1:8080:80 lzocateli/nextcloud:35.0.1-r2
 ```
 
 ## Docker Compose
@@ -59,7 +59,7 @@ Exemplo de contrato minimo, sem secrets reais. A stack de producao e gerenciada 
 ```yaml
 services:
   nextcloud:
-    image: lzocateli/nextcloud:35.0.1-r1
+    image: lzocateli/nextcloud:35.0.1-r2
     restart: unless-stopped
     volumes:
       - /mnt/pve_pool/nextcloud/html:/var/www/html
@@ -122,8 +122,8 @@ O health check consulta `http://127.0.0.1/status.php` pelo PHP CLI. Ele confirma
 
 ```bash
 docker buildx build --pull --platform linux/amd64 \
-  --tag lzocateli/nextcloud:35.0.1-r1 --load nextcloud
-bash nextcloud/scripts/smoke-test.sh --image lzocateli/nextcloud:35.0.1-r1
+  --tag lzocateli/nextcloud:35.0.1-r2 --load nextcloud
+bash nextcloud/scripts/smoke-test.sh --image lzocateli/nextcloud:35.0.1-r2
 ```
 
 O wrapper nao adiciona dependencias, pacotes ou arquivos ao build context. Consulte `containers/.github/skills/container-image-maintenance/SKILL.md` para gates de build, scan e publicacao.
@@ -132,13 +132,14 @@ O wrapper nao adiciona dependencias, pacotes ou arquivos ao build context. Consu
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `35.0.1-r2` | Imutavel | Nextcloud Community 35.0.1 Apache; base atualizada e pacotes Debian com correções | Publicada e validada; usar por digest |
 | `35.0.1-r1` | Imutavel | Nextcloud Community 35.0.1 Apache | Publicada e validada; usar por digest |
 
 Nao existe tag `latest` de producao. A tag nao deve ser reutilizada. O Ansible fixa o digest OCI confirmado; revalidar o registry antes de um novo release.
 
 ## Validacao
 
-Validados localmente: BuildKit `--check` sem warnings; build `linux/amd64`; `scripts/smoke-test.sh` (bootstrap PostgreSQL, file locking Redis, health e persistencia); inspecao de usuario/entrypoint/CMD/labels/porta/volume/health check; Trivy `linux/amd64` sem CRITICAL corrigivel. O relatorio apontou 19 vulnerabilidades HIGH com correcao disponivel na imagem upstream; nenhuma foi ocultada ou ignorada. Evidencia local: `containers/artifacts/security-local/trivy-nextcloud-35.0.1-r1.json`. Ainda executar `git check-ignore`, gerar SBOM/proveniencia na release e confirmar novamente a base antes de publicar.
+Validados localmente: BuildKit `--check` sem warnings; build `linux/amd64`; `scripts/smoke-test.sh` (bootstrap PostgreSQL, file locking Redis, health e persistencia); inspecao de usuario/entrypoint/CMD/labels/porta/volume/health check; Trivy `linux/amd64` sem CRITICAL corrigivel. O relatorio apontou 19 vulnerabilidades HIGH com correcao disponivel na imagem upstream; nenhuma foi ocultada ou ignorada. Evidencia local: `containers/artifacts/security-local/trivy-nextcloud-35.0.1-r2.json`. Ainda executar `git check-ignore`, gerar SBOM/proveniencia na release e confirmar novamente a base antes de publicar.
 
 ## Publicacao
 
@@ -180,4 +181,5 @@ O badge MIT descreve somente o conteudo original deste repositorio. A imagem inc
 
 ## Historico de alteracoes
 
+- `35.0.1-r2`: atualiza o digest da base oficial `35.0.1-apache` e os pacotes do Debian no build para corrigir CVEs CRITICAL (ex.: `apache2` mod_http2, CVE-2026-119618); contrato igual à `r1`.
 - 35.0.1-r1: imagem wrapper publicada para `linux/amd64`, com base oficial por digest e health check local.

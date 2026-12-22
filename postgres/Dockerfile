@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG POSTGRES_BASE_IMAGE="postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382"
-ARG GOLANG_BASE_IMAGE="golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac"
+ARG POSTGRES_BASE_IMAGE=docker.io/library/postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382
+ARG GOLANG_BASE_IMAGE=docker.io/library/golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
 
 FROM ${GOLANG_BASE_IMAGE} AS gosu-build
 
@@ -34,7 +34,15 @@ RUN apt-get update \
 
 FROM ${POSTGRES_BASE_IMAGE} AS runtime
 
-ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm"
+ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm-r1"
+
+# Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
+# PostgreSQL e libpq ficam travados: a versao 18.4 faz parte do contrato da tag.
+RUN apt-mark hold $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' 'libpq*' 2>/dev/null \
+		| awk '$1 == "installed" {print $2}') >/dev/null \
+	&& apt-get update \
+	&& DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
+	&& rm -rf /var/lib/apt/lists/*
 
 COPY --from=gosu-build /opt/gosu /usr/local/bin/gosu
 COPY --from=pgvector-build /opt/pgvector/lib/vector.so /usr/lib/postgresql/18/lib/vector.so

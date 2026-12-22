@@ -1,8 +1,7 @@
-ARG BUILDPLATFORM=linux/amd64
 ARG CLOUDBEAVER_VERSION=26.1.4
 ARG CLOUDBEAVER_DIGEST=sha256:e2a39623f2ab617c1c88e6edf92219dac24e876f2fa79b242113c03107ac6d5d
 
-FROM --platform=$BUILDPLATFORM dbeaver/cloudbeaver:${CLOUDBEAVER_VERSION}@${CLOUDBEAVER_DIGEST}
+FROM docker.io/dbeaver/cloudbeaver:${CLOUDBEAVER_VERSION}@${CLOUDBEAVER_DIGEST}
 
 ARG CLOUDBEAVER_VERSION
 ARG DRIVER_VERSION=3.22.0
@@ -21,6 +20,9 @@ ARG LZ4_JAVA_SHA256=58c8e0b813960d2a248e050c353baea73139b48a2ffc55382d42c69707e1
 ARG HTTPCORE5_VERSION=5.4.4
 ARG HTTPCORE5_SHA256=b08e3c3a440fec2029e89980134c7c787dd6796454641ad1eafb81478d7e8b0b
 ARG HTTPCORE5_H2_SHA256=9a61441889f9b222ce99581977cc549b4dfca7ac9d2841582c1e57a31fa65b48
+# httpclient5 5.6.x exige httpcore5 5.4.3 ou mais novo (instalado acima como 5.4.4).
+ARG HTTPCLIENT5_VERSION=5.6.4
+ARG HTTPCLIENT5_SHA256=bdef5f8841145cd76c4c605ff301bc840eea0d5292332b7b892a93316c0d8ee1
 ARG Env_HttpProxy
 ARG Env_HttpsProxy
 ARG Env_NoProxy
@@ -88,17 +90,19 @@ ADD https://repo1.maven.org/maven2/com/google/guava/guava/${GUAVA_VERSION}-jre/g
 ADD https://repo1.maven.org/maven2/at/yawk/lz4/lz4-java/${LZ4_JAVA_VERSION}/lz4-java-${LZ4_JAVA_VERSION}.jar /tmp/java-deps/
 ADD https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/${HTTPCORE5_VERSION}/httpcore5-${HTTPCORE5_VERSION}.jar /tmp/java-deps/
 ADD https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/${HTTPCORE5_VERSION}/httpcore5-h2-${HTTPCORE5_VERSION}.jar /tmp/java-deps/
+ADD https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/${HTTPCLIENT5_VERSION}/httpclient5-${HTTPCLIENT5_VERSION}.jar /tmp/java-deps/
 RUN cd /tmp/java-deps \
     && printf '%s  %s\n' \
         "${GUAVA_SHA256}" "guava-${GUAVA_VERSION}-jre.jar" \
         "${LZ4_JAVA_SHA256}" "lz4-java-${LZ4_JAVA_VERSION}.jar" \
         "${HTTPCORE5_SHA256}" "httpcore5-${HTTPCORE5_VERSION}.jar" \
-        "${HTTPCORE5_H2_SHA256}" "httpcore5-h2-${HTTPCORE5_VERSION}.jar" | sha256sum -c - \
+        "${HTTPCORE5_H2_SHA256}" "httpcore5-h2-${HTTPCORE5_VERSION}.jar" \
+        "${HTTPCLIENT5_SHA256}" "httpclient5-${HTTPCLIENT5_VERSION}.jar" | sha256sum -c - \
     && guava_bundle="/opt/cloudbeaver/server/plugins/com.google.guava_${GUAVA_BASE_VERSION}.jre.jar" \
     && test -f "$guava_bundle" \
     && install -m 644 "guava-${GUAVA_VERSION}-jre.jar" "$guava_bundle" \
     && clickhouse_dir=/opt/cloudbeaver/drivers/clickhouse_com \
-    && for old in 'guava-*.jar' 'lz4-java-*.jar' 'httpcore5-[0-9]*.jar' 'httpcore5-h2-*.jar'; do \
+    && for old in 'guava-*.jar' 'lz4-java-*.jar' 'httpcore5-[0-9]*.jar' 'httpcore5-h2-*.jar' 'httpclient5-[0-9]*.jar'; do \
         set -- "$clickhouse_dir"/$old; test -f "$1" || { echo "Jar ausente: $clickhouse_dir/$old" >&2; exit 1; }; \
         rm -f "$@"; \
     done \
@@ -140,7 +144,7 @@ LABEL org.opencontainers.image.title="lzocateli/cloudbeaver" \
   org.opencontainers.image.source="https://github.com/lzocateli/containers" \
   org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/cloudbeaver" \
   org.opencontainers.image.url="https://hub.docker.com/r/lzocateli/cloudbeaver" \
-  org.opencontainers.image.version="${CLOUDBEAVER_VERSION}"
+  org.opencontainers.image.version="${CLOUDBEAVER_VERSION}-v2"
 
 # Entrypoint wrapper: corrige permissões do workspace bind-montado antes de iniciar
 # o servidor (necessário no Docker Desktop Windows — NTFS ACLs ignoram chmod do WSL).

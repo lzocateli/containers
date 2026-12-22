@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG RUST_IMAGE="rust:1.99.1-slim-bookworm@sha256:f2c004e3d2d8b547e8cf7ffbc29205385f4e71d23e53e4e383065db5e9f822cd"
+ARG RUST_IMAGE=docker.io/library/rust:1.99.1-slim-bookworm@sha256:f2c004e3d2d8b547e8cf7ffbc29205385f4e71d23e53e4e383065db5e9f822cd
 
 FROM ${RUST_IMAGE} AS build
 
@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 
 FROM ${RUST_IMAGE} AS runtime
 
-ARG IMAGE_VERSION="1.99.1-bookworm-v1"
+ARG IMAGE_VERSION="1.99.1-bookworm-v2"
 ARG WASM_BINDGEN_VERSION=0.2.130
 ARG CARGO_AFL_VERSION=0.18.2
 
@@ -28,6 +28,7 @@ LABEL org.opencontainers.image.title="lzocateli/rust" \
 
 # libsodium-dev e libssl-dev servem a testes diferenciais; make e clang compilam o AFL++ do cargo-afl.
 RUN apt-get update \
+	&& DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
 	&& apt-get install --yes --no-install-recommends \
 	clang \
 	libsodium-dev \

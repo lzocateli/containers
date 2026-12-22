@@ -2,7 +2,7 @@
 
 # Alertmanager 0.35.1 recompilado com golang.org/x/net corrigido (CVE-2026-78661).
 # A UI vem pronta do asset oficial alertmanager-web-ui-0.35.1.tar.gz.
-FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
+FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src
@@ -32,7 +32,7 @@ RUN go mod edit -require=golang.org/x/net@v0.62.0 \
     done
 
 # prom/alertmanager:v0.35.1
-FROM prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+FROM docker.io/prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
 LABEL org.opencontainers.image.title="lzocateli/alertmanager" \
       org.opencontainers.image.description="Alertmanager 0.35.1 recompilado com dependencias de seguranca atualizadas e tzdata embutido" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \

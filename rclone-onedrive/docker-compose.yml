@@ -1,8 +1,7 @@
-version: "3.8"
 services:
   rclone-msonedrive:
     restart: unless-stopped
-    image: lzocateli/rclone-onedrive:1.0.0
+    image: docker.io/lzocateli/rclone-onedrive:1.76.1-v1
     container_name: rclone-lzocateli
     environment:
       - RCLONE_DEST=onedrivelzocateli:/
@@ -19,7 +18,7 @@ services:
       
   rclone-msonedrive-grazi:
     restart: unless-stopped
-    image: lzocateli/rclone-onedrive:1.0.0
+    image: docker.io/lzocateli/rclone-onedrive:1.76.1-v1
     container_name: rclone-gsilveira
     environment:
       - RCLONE_DEST=onedrivegsilveira:/

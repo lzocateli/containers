@@ -18,7 +18,7 @@ SPDX-License-Identifier: MIT
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/podman-exporter:1.21.2-v2` |
+| Imagem | `lzocateli/podman-exporter:1.21.2-v3` |
 | Imagem base | `quay.io/prometheus/busybox:latest` (fixada por digest) |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `nobody` |
@@ -42,8 +42,8 @@ SPDX-License-Identifier: MIT
 ## Início rápido
 
 ```bash
-docker pull lzocateli/podman-exporter:1.21.2-v2
-docker run --rm lzocateli/podman-exporter:1.21.2-v2 --version
+docker pull lzocateli/podman-exporter:1.21.2-v3
+docker run --rm lzocateli/podman-exporter:1.21.2-v3 --version
 ```
 
 ## Configuração
@@ -88,7 +88,7 @@ Processo único sem estado. Health: `/bin/busybox wget -S -O /dev/null http://12
 docker build \
   --pull \
   --platform linux/amd64 \
-  --tag lzocateli/podman-exporter:1.21.2-v2 \
+  --tag lzocateli/podman-exporter:1.21.2-v3 \
   podman-exporter
 ```
 
@@ -96,6 +96,7 @@ docker build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `1.21.2-v3` | Imutável | CLI 1.x (`--web.config.file`, `-a`, `-l`), igual à v2; base busybox com digest atual | Produção |
 | `1.21.2-v2` | Imutável | CLI 1.x (`--web.config.file`, `-a`, `-l`); a v2 troca underline por hífen nas flags | Produção |
 
 O sufixo `-vN` identifica revisões do wrapper sobre a mesma versão upstream. Atualizações chegam por PR do Dependabot e são publicadas com nova tag.
@@ -106,7 +107,7 @@ O CI constrói a imagem, executa o Trivy e bloqueia vulnerabilidades CRITICAL co
 
 ## Publicação
 
-Use **Actions > Publicar imagem de container > Run workflow** com `context_path=podman-exporter`, `image_name=podman-exporter`, `image_tag=1.21.2-v2`, `dockerfile=Dockerfile` e `platforms=linux/amd64`.
+Use **Actions > Publicar imagem de container > Run workflow** com `context_path=podman-exporter`, `image_name=podman-exporter`, `image_tag=1.21.2-v3`, `dockerfile=Dockerfile` e `platforms=linux/amd64`.
 
 ## Operação
 
@@ -128,4 +129,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
+- `1.21.2-v3`: atualiza o digest de `quay.io/prometheus/busybox`, porque o anterior foi removido upstream e o build falhava; binário e flags iguais à `v2`.
 - `1.21.2-v2`: Dockerfile movido do repositório `monitoring`; recompilação com dependências corrigidas (antes espelho da `v1.21.0`).

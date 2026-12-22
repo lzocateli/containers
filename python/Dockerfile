@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 ARG IMAGE_VERSION=3.14-bookworm
 
-FROM python:${IMAGE_VERSION} AS buildbase
+FROM docker.io/library/python:${IMAGE_VERSION} AS buildbase
 
 LABEL org.opencontainers.image.title="Python" \
       org.opencontainers.image.description="Python 3.14 com ambiente base para automação, scripts e aplicações leves com UV instalado." \
