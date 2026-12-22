@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # NGINX para aplicações Angular com configurações comuns
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fnginx--angular-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.28.0--bookworm--r3-2E7D32)
+![Version](https://img.shields.io/badge/version-1.28.0--bookworm--v1-2E7D32)
 ![Base](https://img.shields.io/badge/base-lzocateli%2Fnginx%3A1.28.0--bookworm-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -18,7 +18,7 @@ Imagem derivada de `lzocateli/nginx:1.28.0-bookworm` para servir aplicações An
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/nginx-angular:1.28.0-bookworm-r3` |
+| Imagem | `lzocateli/nginx-angular:1.28.0-bookworm-v1` |
 | Imagem base | `lzocateli/nginx:1.28.0-bookworm` |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `root` (herdado da imagem base) |
@@ -59,7 +59,7 @@ server {
 
 ## Exemplo de Dockerfile Multi-Stage para Aplicação Angular
 
-As aplicações Angular no ecossistema `containers` devem utilizar a imagem de Node.js / Angular CLI para compilação e a imagem `lzocateli/nginx-angular:1.28.0-bookworm-r3` para o runtime final:
+As aplicações Angular no ecossistema `containers` devem utilizar a imagem de Node.js / Angular CLI para compilação e a imagem `lzocateli/nginx-angular:1.28.0-bookworm-v1` para o runtime final:
 
 ```dockerfile
 # syntax=docker/dockerfile:1
@@ -76,7 +76,7 @@ COPY . ./
 RUN npm run build -- --configuration production
 
 # 2. Estágio de runtime com NGINX Angular
-FROM lzocateli/nginx-angular:1.28.0-bookworm-r3 AS runtime
+FROM lzocateli/nginx-angular:1.28.0-bookworm-v1 AS runtime
 
 COPY --from=build /src/dist/meu-app/browser/ /usr/share/nginx/html/
 
@@ -90,7 +90,7 @@ Monte o conteúdo compilado do Angular em `/usr/share/nginx/html` como somente l
 Baixe a imagem:
 
 ```bash
-docker pull lzocateli/nginx-angular:1.28.0-bookworm-r3
+docker pull lzocateli/nginx-angular:1.28.0-bookworm-v1
 ```
 
 Exemplo rápido com Docker:
@@ -100,7 +100,7 @@ docker run --name nginx-angular \
   --detach \
   --publish 127.0.0.1:8080:80 \
   --mount type=bind,src="$(pwd)/dist",dst=/usr/share/nginx/html,readonly \
-  lzocateli/nginx-angular:1.28.0-bookworm-r3
+  lzocateli/nginx-angular:1.28.0-bookworm-v1
 ```
 
 ## Docker Compose
@@ -108,7 +108,7 @@ docker run --name nginx-angular \
 ```yaml
 services:
   web:
-    image: lzocateli/nginx-angular:1.28.0-bookworm-r3
+    image: lzocateli/nginx-angular:1.28.0-bookworm-v1
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
@@ -122,7 +122,7 @@ Na raiz do repositório `containers`:
 
 ```bash
 docker build --pull --platform linux/amd64 \
-  --tag lzocateli/nginx-angular:1.28.0-bookworm-r3 \
+  --tag lzocateli/nginx-angular:1.28.0-bookworm-v1 \
   nginx-angular
 ```
 
@@ -130,7 +130,7 @@ docker build --pull --platform linux/amd64 \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `1.28.0-bookworm-r3` | Imutável | NGINX 1.28.0 com configuração Common; base `1.28.0-bookworm-v1` e pacotes Debian atualizados | Aplicações Angular |
+| `1.28.0-bookworm-v1` | Imutável | NGINX 1.28.0 com configuração Common; base `1.28.0-bookworm-v1` e pacotes Debian atualizados | Aplicações Angular |
 | `1.28.0-bookworm-r2` | Imutável | NGINX 1.28.0 com configuração Common carregada por padrão | Aplicações Angular |
 
 Não use `latest`. Publique nova tag imutável quando a base ou qualquer fragmento distribuído mudar.
@@ -139,7 +139,7 @@ Não use `latest`. Publique nova tag imutável quando a base ou qualquer fragmen
 
 ```bash
 docker buildx build --check --file nginx-angular/Dockerfile nginx-angular
-docker run --rm lzocateli/nginx-angular:1.28.0-bookworm-r3 nginx -t
+docker run --rm lzocateli/nginx-angular:1.28.0-bookworm-v1 nginx -t
 ```
 
 Valide também a configuração final da aplicação, os includes usados e a resposta HTTP antes de publicar.
@@ -150,7 +150,7 @@ Use **Actions > Publicar imagem de container > Run workflow** e informe:
 
 - `context_path`: `nginx-angular`
 - `image_name`: `nginx-angular`
-- `image_tag`: `1.28.0-bookworm-r3`
+- `image_tag`: `1.28.0-bookworm-v1`
 - `dockerfile`: `Dockerfile`
 - `platforms`: `linux/amd64`
 
@@ -174,6 +174,6 @@ O badge MIT descreve somente o conteúdo original deste repositório. Componente
 
 ## Histórico de alterações
 
-- `1.28.0-bookworm-r3`: usa a base `lzocateli/nginx:1.28.0-bookworm-v1` e atualiza os pacotes do Debian no build para corrigir CVEs CRITICAL (ex.: `libbrotli1`, CVE-2026-111497); configuração igual à `r2`.
+- `1.28.0-bookworm-v1`: usa a base `lzocateli/nginx:1.28.0-bookworm-v1` e atualiza os pacotes do Debian no build para corrigir CVEs CRITICAL (ex.: `libbrotli1`, CVE-2026-111497); configuração igual à `r2`.
 - `1.28.0-bookworm-r2`: carrega como configuração padrão os arquivos `*.conf` de `Common/` em `/etc/nginx/conf.d`.
 - `1.28.0-bookworm-r1`: cria a imagem derivada de `lzocateli/nginx:1.28.0-bookworm`.

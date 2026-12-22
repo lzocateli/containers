@@ -1,12 +1,12 @@
 ARG REDIS_GUI_BASE_IMAGE=docker.io/patrikx3/p3x-redis-ui@sha256:f19eb45b06944ab2ef15b3f3060d9d4249935e38a244797f91f3ae714c3cfbfa
 FROM ${REDIS_GUI_BASE_IMAGE}
 
-LABEL org.opencontainers.image.title="P3X Redis UI 2026.10.100-r1" \
+LABEL org.opencontainers.image.title="P3X Redis UI 2026.10.100-v1" \
 	org.opencontainers.image.description="Interface web para administrar servidores compatíveis com o protocolo Redis" \
 	org.opencontainers.image.source="https://github.com/lzocateli/containers/tree/main/redis/gui" \
 	org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/redis/gui" \
 	org.opencontainers.image.url="https://hub.docker.com/r/lzocateli/redis-gui" \
-	org.opencontainers.image.version="2026.10.100-r1" \
+	org.opencontainers.image.version="2026.10.100-v1" \
 	org.opencontainers.image.licenses="MIT"
 
 # Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.

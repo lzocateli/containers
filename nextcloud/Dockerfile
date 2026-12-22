@@ -11,7 +11,7 @@ LABEL org.opencontainers.image.title="lzocateli/nextcloud" \
   org.opencontainers.image.source="https://github.com/lzocateli/containers" \
   org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/nextcloud" \
   org.opencontainers.image.url="https://github.com/lzocateli/containers/tree/main/nextcloud" \
-  org.opencontainers.image.version="${NEXTCLOUD_VERSION}-r2"
+  org.opencontainers.image.version="${NEXTCLOUD_VERSION}-v1"
 
 # Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
 RUN apt-get update \

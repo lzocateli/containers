@@ -34,7 +34,7 @@ RUN apt-get update \
 
 FROM ${POSTGRES_BASE_IMAGE} AS runtime
 
-ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm-r1"
+ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm-v1"
 
 # Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
 # PostgreSQL e libpq ficam travados: a versao 18.4 faz parte do contrato da tag.

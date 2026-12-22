@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # P3X Redis UI
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fredis--gui-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-2026.10.100--r1-2E7D32)
+![Version](https://img.shields.io/badge/version-2026.10.100--v1-2E7D32)
 ![Base](https://img.shields.io/badge/base-patrikx3%2Fp3x--redis--ui%3A2026.10.100-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -18,7 +18,7 @@ Interface web P3X Redis UI para administrar Valkey e outros servidores compatív
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/redis-gui:2026.10.100-r1` |
+| Imagem | `lzocateli/redis-gui:2026.10.100-v1` |
 | Imagem base | `patrikx3/p3x-redis-ui:2026.10.100`, fixada por digest no Dockerfile |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `10001:0` |
@@ -50,7 +50,7 @@ docker run --name redis-gui \
   --detach \
   --publish 127.0.0.1:7843:7843 \
   --mount type=bind,src="$(pwd)/settings/redis-gui",dst=/settings \
-  lzocateli/redis-gui:2026.10.100-r1
+  lzocateli/redis-gui:2026.10.100-v1
 ```
 
 Acesse `http://127.0.0.1:7843`. Com Podman, prepare a propriedade com `podman unshare chown 10001:0 settings/redis-gui` e use `--volume "$(pwd)/settings/redis-gui:/settings:Z"` em hosts com SELinux.
@@ -108,14 +108,14 @@ O entrypoint upstream inicia `p3x-redis` como UID `10001`. O health check consul
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/redis-gui:2026.10.100-r1 redis/gui
+docker build --pull --tag lzocateli/redis-gui:2026.10.100-v1 redis/gui
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
-| `2026.10.100-r1` | Imutável | P3X Redis UI 2026.10.100 com pacotes Debian atualizados | Produção atrás de proxy protegido |
+| `2026.10.100-v1` | Imutável | P3X Redis UI 2026.10.100 com pacotes Debian atualizados | Produção atrás de proxy protegido |
 | `2026.4.3014-r1` | Imutável | P3X Redis UI 2026.4.3014 + patch npm 11.18.0 (tar 7.5.19) | Produção atrás de proxy protegido |
 | `2026.4.3014` | Imutável | P3X Redis UI 2026.4.3014 | Mantida para compatibilidade histórica |
 
@@ -131,7 +131,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `redis/gui`;
 - `image_name`: `redis-gui`;
-- `image_tag`: `2026.10.100-r1`;
+- `image_tag`: `2026.10.100-v1`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
@@ -165,6 +165,6 @@ O badge MIT descreve somente o conteúdo original deste repositório. O código 
 
 ## Histórico de alterações
 
-- `2026.10.100-r1`: atualiza o P3X Redis UI para 2026.10.100, troca `proxy-addr` 2.0.7 por 2.0.8 (CVE-2026-90711), remove do runtime o `vite` 8.2.2 (ferramenta de build do frontend, CVE-2026-140097) e atualiza os pacotes do Debian no build (`perl-base`, CVE-2026-13221); a base já traz npm 11.19, então o patch de npm da `r1` anterior deixa de ser necessário.
+- `2026.10.100-v1`: atualiza o P3X Redis UI para 2026.10.100, troca `proxy-addr` 2.0.7 por 2.0.8 (CVE-2026-90711), remove do runtime o `vite` 8.2.2 (ferramenta de build do frontend, CVE-2026-140097) e atualiza os pacotes do Debian no build (`perl-base`, CVE-2026-13221); a base já traz npm 11.19, então o patch de npm da `r1` anterior deixa de ser necessário.
 - `2026.4.3014-r1`: mantém P3X Redis UI 2026.4.3014 e aplica patch de segurança npm 11.18.0 (tar 7.5.19) para mitigar o CVE-2026-59873.
 - `2026.4.3014`: substitui RedisInsight por P3X Redis UI, muda a porta para 7843, persiste configuração em `/settings` e executa como UID `10001`.
