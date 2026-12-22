@@ -12,7 +12,7 @@ Scanning do GitHub; nao depende de plano pago do GitHub.
 - `.github/workflows/secret-scan.yml`: examina todo o historico em push, pull
   request, execucao manual e semanalmente.
 - O CI usa `ubuntu-24.04`, checkout com `fetch-depth: 0` e a imagem fixada
-  `zricethezav/gitleaks:v8.30.1` quando o binario local nao esta disponivel.
+  `docker.io/lzocateli/gitleaks:8.30.1-v1` quando o binario local nao esta disponivel.
 
 ## Instalar o hook
 
@@ -92,7 +92,7 @@ $repo = (Get-Location).Path
 docker.exe run --rm --read-only `
   --volume "${repo}:/repo:ro" `
   --workdir /repo `
-  lzocateli/gitleaks:8.30.1 `
+  docker.io/lzocateli/gitleaks:8.30.1-v1 `
   git --redact --log-opts="--all" .
 ```
 
@@ -102,7 +102,7 @@ Para examinar um diretorio especifico pelo PowerShell:
 $repo = (Get-Location).Path
 docker.exe run --rm --read-only `
   --volume "${repo}:/repo:ro" `
-  lzocateli/gitleaks:8.30.1 `
+  docker.io/lzocateli/gitleaks:8.30.1-v1 `
   dir --redact /repo
 ```
 
@@ -110,7 +110,7 @@ Para o diff staged, envie o conteudo pelo stdin sem montar o `.git`:
 
 ```powershell
 git diff --cached --binary | docker.exe run --rm -i --read-only `
-  lzocateli/gitleaks:8.30.1 stdin --redact
+  docker.io/lzocateli/gitleaks:8.30.1-v1 stdin --redact
 ```
 
 O Docker Desktop precisa estar iniciado e o drive que contém o clone deve estar
