@@ -6,13 +6,13 @@ SPDX-License-Identifier: MIT
 # Valkey
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fredis-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-9.1.1-2E7D32)
-![Base](https://img.shields.io/badge/base-valkey%2Fvalkey%3A9.1.1-555555?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/version-9.1.5--v1-2E7D32)
+![Base](https://img.shields.io/badge/base-valkey%2Fvalkey%3A9.1.5-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 ![Build](https://img.shields.io/badge/build-validado-success)
 
-Imagem de Valkey 9.1.1 compatível com clientes RESP2 e RESP3, com persistência AOF e RDB. Ela preserva o nome público `lzocateli/redis`, mas não garante compatibilidade dos arquivos persistidos por Redis Community Edition 7.4 ou posterior.
+Imagem de Valkey 9.1.5 compatível com clientes RESP2 e RESP3, com persistência AOF e RDB. Ela preserva o nome público `lzocateli/redis`, mas não garante compatibilidade dos arquivos persistidos por Redis Community Edition 7.4 ou posterior.
 
 > [!WARNING]
 > A ACL incluída permite acesso irrestrito sem senha e serve somente para desenvolvimento em localhost ou em uma rede de contêineres controlada. Substitua a ACL antes de usar a imagem em produção.
@@ -21,8 +21,8 @@ Imagem de Valkey 9.1.1 compatível com clientes RESP2 e RESP3, com persistência
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/redis:9.1.1` |
-| Imagem base | `valkey/valkey:9.1.1`, fixada por digest no Dockerfile |
+| Imagem | `lzocateli/redis:9.1.5-v1` |
+| Imagem base | `valkey/valkey:9.1.5`, fixada por digest no Dockerfile |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `999:999` |
 | Entry point | `docker-entrypoint.sh` |
@@ -37,7 +37,7 @@ Imagem de Valkey 9.1.1 compatível com clientes RESP2 e RESP3, com persistência
 
 ### Incluído
 
-- Valkey 9.1.1.
+- Valkey 9.1.5.
 - Persistência AOF com `appendfsync everysec` e snapshots RDB em `900/1`, `300/10` e `60/10000` segundos/alterações.
 - ACL padrão para desenvolvimento e health check com permissão exclusiva para `PING`.
 - Logs no stdout e health check executado a cada 30 segundos.
@@ -60,7 +60,7 @@ docker run --name valkey \
   --detach \
   --publish 127.0.0.1:6379:6379 \
   --mount type=bind,src="$(pwd)/data/valkey",dst=/data \
-  lzocateli/redis:9.1.1
+  lzocateli/redis:9.1.5-v1
 docker exec valkey valkey-cli ping
 ```
 
@@ -73,7 +73,7 @@ podman run --name valkey \
   --detach \
   --publish 127.0.0.1:6379:6379 \
   --volume "$(pwd)/data/valkey:/data:Z" \
-  lzocateli/redis:9.1.1
+  lzocateli/redis:9.1.5-v1
 podman exec valkey valkey-cli ping
 ```
 
@@ -196,7 +196,7 @@ docker run --name valkey \
   --publish 127.0.0.1:6379:6379 \
   --mount type=bind,src="$(pwd)/data/valkey",dst=/data \
   --mount type=bind,src="$(pwd)/users.acl.local",dst=/usr/local/etc/valkey/users.acl,readonly \
-  lzocateli/redis:9.1.1
+  lzocateli/redis:9.1.5-v1
 ```
 
 Configure o cliente com usuário `app` e o valor de `VALKEY_PASSWORD`. Armazene o segredo em um secret manager; não o grave em Compose, Dockerfile, imagem, log ou repositório. Preserve o usuário `healthcheck` para manter a prova de saúde.
@@ -224,16 +224,17 @@ O contêiner inicia diretamente como UID/GID `999:999`. O entrypoint upstream n�
 Execute o build a partir da raiz do repositório:
 
 ```bash
-docker build --pull --tag lzocateli/redis:9.1.1 redis
+docker build --pull --tag lzocateli/redis:9.1.5-v1 redis
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `9.1.5-v1` | Imutável | Protocolo Redis OSS; Valkey 9.1.5 (patch da 9.1) | Produção após configurar ACL |
 | `9.1.1` | Imutável | Protocolo Redis OSS; Valkey 9.1 | Produção após configurar ACL |
 
-Esta versão substitui Redis 7.4 por Valkey 9.1.1. Valkey mantém compatibilidade de protocolo e de arquivos com Redis OSS 7.2 e versões anteriores. Entretanto, arquivos RDB e AOF produzidos por Redis Community Edition 7.4 ou posterior não são compatíveis com Valkey.
+Esta versão substitui Redis 7.4 por Valkey 9.1.5. Valkey mantém compatibilidade de protocolo e de arquivos com Redis OSS 7.2 e versões anteriores. Entretanto, arquivos RDB e AOF produzidos por Redis Community Edition 7.4 ou posterior não são compatíveis com Valkey.
 
 Não aponte esta imagem para o diretório `/data` usado pelo Redis 7.4. Migre por exportação lógica ou ferramenta compatível, valide a quantidade e o conteúdo das chaves e mantenha o backup original até concluir a verificação. A troca também altera implementação, licença, executáveis, caminho de configuração, usuário efetivo, ACL e health check.
 
@@ -247,7 +248,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `redis`;
 - `image_name`: `redis`;
-- `image_tag`: `9.1.1`;
+- `image_tag`: `9.1.5-v1`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
@@ -280,8 +281,8 @@ Teste a restauração em outro diretório antes de considerar o backup válido. 
 | Componente | Versão | Licença | Fonte |
 | --- | --- | --- | --- |
 | Conteúdo original deste repositório | Atual | MIT | `https://github.com/lzocateli/containers` |
-| Valkey | 9.1.1 | BSD-3-Clause | `https://github.com/valkey-io/valkey` |
-| Imagem base Valkey | 9.1.1 | BSD-3-Clause | `https://hub.docker.com/r/valkey/valkey` |
+| Valkey | 9.1.5 | BSD-3-Clause | `https://github.com/valkey-io/valkey` |
+| Imagem base Valkey | 9.1.5 | BSD-3-Clause | `https://hub.docker.com/r/valkey/valkey` |
 
 O badge MIT descreve somente o conteúdo original deste repositório. Componentes de terceiros permanecem sujeitos aos termos e avisos upstream. Consulte a [política de licenciamento](https://github.com/lzocateli/containers/blob/main/LICENSING.md).
 
@@ -295,4 +296,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. Componente
 
 ## Histórico de alterações
 
+- `9.1.5-v1`: atualiza a base para Valkey 9.1.5 (mesma série 9.1, base reconstruída com correções de CVEs CRITICAL, ex.: `perl-base`, CVE-2026-13221); configuração, ACL e persistência iguais.
 - `9.1.1`: substitui Redis 7.4 por Valkey 9.1.1, adiciona ACL externa, AOF e RDB, health check restrito e integração opcional com P3X Redis UI.

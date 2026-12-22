@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # rust
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Frust-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.99.1--bookworm--v1-2E7D32)
+![Version](https://img.shields.io/badge/version-1.99.1--bookworm--v2-2E7D32)
 ![Base](https://img.shields.io/badge/base-rust%3A1.99.1--slim--bookworm-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -18,7 +18,7 @@ Rust no canal stable para builds e testes em contêineres, com alvo WebAssembly,
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/rust:1.99.1-bookworm-v1` |
+| Imagem | `lzocateli/rust:1.99.1-bookworm-v2` |
 | Imagem base | `rust:1.99.1-slim-bookworm` (fixada por digest) |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `10001:10001` (`rust`) |
@@ -44,8 +44,8 @@ Rust no canal stable para builds e testes em contêineres, com alvo WebAssembly,
 ## Início rápido
 
 ```bash
-docker pull lzocateli/rust:1.99.1-bookworm-v1
-docker run --rm lzocateli/rust:1.99.1-bookworm-v1
+docker pull lzocateli/rust:1.99.1-bookworm-v2
+docker run --rm lzocateli/rust:1.99.1-bookworm-v2
 ```
 
 Rodar os testes de um workspace:
@@ -53,7 +53,7 @@ Rodar os testes de um workspace:
 ```bash
 docker run --rm \
   --volume "$PWD:/workspace" \
-  lzocateli/rust:1.99.1-bookworm-v1 \
+  lzocateli/rust:1.99.1-bookworm-v2 \
   cargo test --workspace --locked
 ```
 
@@ -62,7 +62,7 @@ docker run --rm \
 ```yaml
 services:
   core-tests:
-    image: lzocateli/rust:1.99.1-bookworm-v1
+    image: lzocateli/rust:1.99.1-bookworm-v2
     working_dir: /workspace
     volumes:
       - ./core:/workspace
@@ -112,7 +112,7 @@ Cada execução roda um comando e termina. Não há health check.
 ```bash
 docker build \
   --pull \
-  --tag lzocateli/rust:1.99.1-bookworm-v1 \
+  --tag lzocateli/rust:1.99.1-bookworm-v2 \
   rust
 ```
 
@@ -120,6 +120,7 @@ docker build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `1.99.1-bookworm-v2` | Imutável | Rust 1.99.1, wasm-bindgen 0.2.130, cargo-afl 0.18.2; pacotes Debian atualizados no build | CI e builds |
 | `1.99.1-bookworm-v1` | Imutável | Rust 1.99.1, wasm-bindgen 0.2.130, cargo-afl 0.18.2 | CI e builds |
 
 Uma nova versão do Rust gera nova tag. Uma troca de `wasm-bindgen-cli` ou `cargo-afl` com o mesmo Rust incrementa `vN`.
@@ -140,7 +141,7 @@ Use **Actions > Publicar imagem de container > Run workflow** e informe:
 
 - `context_path`: `rust`;
 - `image_name`: `rust`;
-- `image_tag`: `1.99.1-bookworm-v1`;
+- `image_tag`: `1.99.1-bookworm-v2`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
@@ -175,4 +176,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
+- `1.99.1-bookworm-v2`: atualiza os pacotes do Debian no build para corrigir CVEs CRITICAL publicadas depois da base (ex.: `linux-libc-dev`, CVE-2026-139281); ferramentas e contrato iguais à `v1`.
 - `1.99.1-bookworm-v1`: primeira versão.

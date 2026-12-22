@@ -18,16 +18,16 @@ RUN go mod download \
         -ldflags="-s -w \
             -X '${EXPORTER_PKG}.buildVersion=1.21.2' \
             -X '${EXPORTER_PKG}.buildRevision=dafd810' \
-            -X '${EXPORTER_PKG}.buildBranch=v1.21.2-v2'" \
+            -X '${EXPORTER_PKG}.buildBranch=v1.21.2-v3'" \
         -o /out/podman_exporter .
 
-FROM quay.io/prometheus/busybox:latest@sha256:0925585e262ddf091472e8c6b16463d9e551e8b6419a7e233328ebeecd235430
+FROM quay.io/prometheus/busybox:latest@sha256:a3618cb2702020e4b692e9fd8df32e1bb1aceb3dbd2d2035fa9a99d337e92aa5
 LABEL org.opencontainers.image.title="Prometheus Podman exporter para o homelab" \
       org.opencontainers.image.description="prometheus-podman-exporter v1.21.2 recompilado com dependencias de seguranca atualizadas" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/podman-exporter" \
       org.opencontainers.image.url="https://github.com/containers/prometheus-podman-exporter" \
-      org.opencontainers.image.version="1.21.2-v2"
+      org.opencontainers.image.version="1.21.2-v3"
 
 COPY --from=build /out/podman_exporter /bin/podman_exporter
 COPY --from=build /src/LICENSE /usr/share/licenses/prometheus-podman-exporter/LICENSE

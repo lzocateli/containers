@@ -1,5 +1,12 @@
 FROM docker.io/pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
 
+LABEL org.opencontainers.image.title="lzocateli/cosyvoice" \
+  org.opencontainers.image.description="CosyVoice e Whisper sobre PyTorch com CUDA para sintese de voz." \
+  org.opencontainers.image.source="https://github.com/lzocateli/containers" \
+  org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/blog-cosyvoice" \
+  org.opencontainers.image.url="https://github.com/lzocateli/containers/tree/main/blog-cosyvoice" \
+  org.opencontainers.image.version="2.3.1-cuda12.1-cudnn8-runtime"
+
 WORKDIR /app
 
 ENV TZ="America/Sao_Paulo" \

@@ -34,7 +34,14 @@ RUN apt-get update \
 
 FROM ${POSTGRES_BASE_IMAGE} AS runtime
 
-ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm"
+ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm-r1"
+
+# Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
+# PostgreSQL e libpq ficam travados: a versao 18.4 faz parte do contrato da tag.
+RUN apt-mark hold $(dpkg-query -W -f '${Package}\n' 'postgresql*' 'libpq*' 2>/dev/null) >/dev/null \
+	&& apt-get update \
+	&& DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
+	&& rm -rf /var/lib/apt/lists/*
 
 COPY --from=gosu-build /opt/gosu /usr/local/bin/gosu
 COPY --from=pgvector-build /opt/pgvector/lib/vector.so /usr/lib/postgresql/18/lib/vector.so

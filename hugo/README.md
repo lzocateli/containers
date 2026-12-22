@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # Hugo Extended
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fhugo-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-exts--0.165.0--dev.8a468df--1-2E7D32)
+![Version](https://img.shields.io/badge/version-exts--0.165.0--dev.8a468df--2-2E7D32)
 ![Base](https://img.shields.io/badge/base-hugomods%2Fhugo%3Anightly--non--root%40sha256-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
@@ -18,7 +18,7 @@ Hugo Extended reproduzível e compartilhado pelos projetos Blog zocate.li e Thot
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/hugo:exts-0.165.0-dev.8a468df-1` |
+| Imagem | `lzocateli/hugo:exts-0.165.0-dev.8a468df-2` |
 | Imagem base | `hugomods/hugo:nightly-non-root` fixada pelo digest do commit `8a468df065a7` |
 | Plataforma | `linux/amd64` |
 | Usuário padrão | `hugo` (`1000:1000`) |
@@ -47,8 +47,8 @@ Hugo Extended reproduzível e compartilhado pelos projetos Blog zocate.li e Thot
 ## Início rápido
 
 ```bash
-docker pull lzocateli/hugo:exts-0.165.0-dev.8a468df-1
-docker run --rm lzocateli/hugo:exts-0.165.0-dev.8a468df-1 version
+docker pull lzocateli/hugo:exts-0.165.0-dev.8a468df-2
+docker run --rm lzocateli/hugo:exts-0.165.0-dev.8a468df-2 version
 ```
 
 Para construir um site no diretório atual:
@@ -56,7 +56,7 @@ Para construir um site no diretório atual:
 ```bash
 docker run --rm \
   --volume "${PWD}:/src" \
-  lzocateli/hugo:exts-0.165.0-dev.8a468df-1 \
+  lzocateli/hugo:exts-0.165.0-dev.8a468df-2 \
   hugo --gc --minify --cleanDestinationDir
 ```
 
@@ -65,7 +65,7 @@ docker run --rm \
 ```yaml
 services:
   hugo:
-    image: lzocateli/hugo:exts-0.165.0-dev.8a468df-1
+    image: lzocateli/hugo:exts-0.165.0-dev.8a468df-2
     command: server --bind 0.0.0.0 --port 1313 --buildDrafts
     environment:
       TZ: America/Sao_Paulo
@@ -103,7 +103,7 @@ docker buildx build \
   --pull \
   --platform linux/amd64 \
   --load \
-  --tag local/hugo:exts-0.165.0-dev.8a468df-1 \
+  --tag local/hugo:exts-0.165.0-dev.8a468df-2 \
   hugo
 ```
 
@@ -111,6 +111,7 @@ docker buildx build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `exts-0.165.0-dev.8a468df-2` | Imutável | Hugo Extended pré-release no commit `8a468df065a7`, Linux amd64; pacotes Alpine atualizados | Desenvolvimento e CI do Blog e ThothisIT |
 | `exts-0.165.0-dev.8a468df-1` | Imutável | Hugo Extended pré-release no commit `8a468df065a7`, Linux amd64 | Desenvolvimento e CI do Blog e ThothisIT |
 
 A tag preserva o prefixo público `exts-` da imagem `lzocateli/hugo`. Mudanças de Hugo, base, usuário, entrypoint, porta ou ferramentas geram uma nova tag imutável.
@@ -120,7 +121,7 @@ A tag preserva o prefixo público `exts-` da imagem `lzocateli/hugo`. Mudanças 
 O smoke test verifica versão, edição Extended, usuário padrão, root filesystem somente leitura e build Sass minificado com fixture sintética:
 
 ```bash
-bash hugo/scripts/smoke-test.sh --image local/hugo:exts-0.165.0-dev.8a468df-1
+bash hugo/scripts/smoke-test.sh --image local/hugo:exts-0.165.0-dev.8a468df-2
 ```
 
 O catálogo executa esse teste na validação contínua e antes da publicação. O workflow também valida o Dockerfile com BuildKit, bloqueia vulnerabilidades `CRITICAL` corrigíveis e gera SBOM e proveniência na release.
@@ -131,7 +132,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com:
 
 - `context_path`: `hugo`;
 - `image_name`: `hugo`;
-- `image_tag`: `exts-0.165.0-dev.8a468df-1`;
+- `image_tag`: `exts-0.165.0-dev.8a468df-2`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
@@ -168,4 +169,5 @@ O badge MIT descreve somente o conteúdo original deste repositório. A imagem i
 
 ## Histórico de alterações
 
+- `exts-0.165.0-dev.8a468df-2`: executa `apk upgrade` no build para corrigir CVEs CRITICAL do Alpine (ex.: `brotli-libs`, CVE-2026-111497); Hugo e contrato iguais à `-1`.
 - `exts-0.165.0-dev.8a468df-1`: consolida Blog e ThothisIT em uma imagem Hugo Extended compartilhada, sem root e com smoke test funcional.

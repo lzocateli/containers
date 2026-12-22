@@ -7,11 +7,13 @@ LABEL org.opencontainers.image.title="Hugo Extended" \
       org.opencontainers.image.source="https://github.com/lzocateli/containers" \
       org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/hugo" \
       org.opencontainers.image.url="https://hub.docker.com/r/lzocateli/hugo" \
-      org.opencontainers.image.version="exts-0.165.0-dev.8a468df-1"
+      org.opencontainers.image.version="exts-0.165.0-dev.8a468df-2"
 
 USER root
 
-RUN npm install --global --ignore-scripts --no-audit --no-fund npm@12.0.2 \
+# Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
+RUN apk upgrade --no-cache \
+    && npm install --global --ignore-scripts --no-audit --no-fund npm@12.0.2 \
     && npm cache clean --force
 
 WORKDIR /src
