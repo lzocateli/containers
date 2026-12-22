@@ -30,8 +30,21 @@ git config --get core.hooksPath
 ```
 
 O hook chama `tools/scripts/secret-scan.sh --staged` antes de cada commit. Ele
-nao envia arquivos para servico externo. O fallback Docker monta o repositorio
-como somente leitura.
+nao envia arquivos para servico externo. O container monta o repositorio como
+somente leitura e roda com o UID/GID do usuario.
+
+## Podman ou Docker
+
+`tools/scripts/secret-scan.sh` escolhe o runtime por `--runtime` ou
+`CONTAINER_RUNTIME`: `auto` (padrao) usa o Podman se existir, senao o Docker;
+`podman` e `docker` forcam um deles. A selecao vem de
+`tools/scripts/lib/container-runtime.bash`. A imagem usa o registry completo
+(`docker.io/...`), porque o Podman nao resolve nomes curtos sem configuracao.
+
+```bash
+CONTAINER_RUNTIME=docker bash tools/scripts/secret-scan.sh --staged
+bash tools/scripts/secret-scan.sh --runtime podman --dir .
+```
 
 ## Executar manualmente
 
@@ -62,7 +75,8 @@ escolher `--path` ou preparar `--replace-text`; nunca use o segredo no comando.
 ## Windows com Docker Desktop
 
 Com Docker Desktop em execucao e Git for Windows ou WSL instalado, o script
-detecta `docker.exe` automaticamente e monta o clone como somente leitura. Na
+usa `docker.exe` quando nao ha `podman` nem `docker` nativos no PATH e monta o
+clone como somente leitura. Na
 raiz do repositorio, execute pelo Git Bash ou WSL:
 
 ```bash

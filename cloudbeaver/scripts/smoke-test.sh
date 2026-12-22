@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly default_image='lzocateli/cloudbeaver:26.1.4-v1'
+readonly default_image='docker.io/lzocateli/cloudbeaver:26.1.4-v1'
 image="$default_image"
 timeout_seconds=300
 
@@ -14,12 +14,13 @@ HTTP 200 na porta 8978 e falha se o servidor registrar erro de carga de classes
 OSGi (por exemplo, jar substituido dentro de um bundle). O container de teste e
 removido ao terminar.
 
-Dependencias: Bash 4+, curl e Docker Engine com daemon acessivel.
+Dependencias: Bash 4+, curl e Docker Engine ou Podman 4+.
+CONTAINER_RUNTIME=docker|podman forca o runtime; sem ela, usa o que tem a imagem local.
 
 Opcoes:
   --image IMAGEM       Imagem local a testar (padrao: lzocateli/cloudbeaver:26.1.4-v1)
   --timeout SEGUNDOS   Limite para a interface responder (padrao: 300)
-  -h, --help           Exibe esta ajuda sem acessar o Docker
+  -h, --help           Exibe esta ajuda sem acessar o runtime
 
 Exemplo:
   bash cloudbeaver/scripts/smoke-test.sh --image lzocateli/cloudbeaver:26.1.4-v1
@@ -56,39 +57,59 @@ while (($#)); do
   esac
 done
 
-command -v docker >/dev/null || fail 'Docker CLI nao encontrado.'
+# Runtime: CONTAINER_RUNTIME=docker|podman forca um deles; sem a variavel, usa o
+# runtime em que a imagem local existe (docker.exe, docker e podman, nessa ordem).
+select_engine() {
+  local candidate
+  case "${CONTAINER_RUNTIME:-}" in
+    docker|podman)
+      command -v "$CONTAINER_RUNTIME" >/dev/null 2>&1 || fail "$CONTAINER_RUNTIME nao foi encontrado no PATH"
+      ENGINE="$CONTAINER_RUNTIME"
+      return 0
+      ;;
+    "") ;;
+    *) fail "CONTAINER_RUNTIME invalido: $CONTAINER_RUNTIME (use docker ou podman)" ;;
+  esac
+  for candidate in docker.exe docker podman; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" image inspect "$image" >/dev/null 2>&1; then
+      ENGINE="$candidate"
+      return 0
+    fi
+  done
+  fail "imagem local nao encontrada no Docker nem no Podman: $image"
+}
+select_engine
 command -v curl >/dev/null || fail 'curl nao encontrado.'
-docker info >/dev/null 2>&1 || fail 'Docker daemon inacessivel.'
 
 app="cloudbeaver-smoke-${RANDOM}${RANDOM}"
 
 cleanup() {
-  docker rm --force "$app" >/dev/null 2>&1 || true
+  "$ENGINE" rm --force "$app" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
-docker run --detach --name "$app" --publish 127.0.0.1::8978 "$image" >/dev/null
-port="$(docker port "$app" 8978/tcp | head -n 1 | sed 's/.*://')"
+"$ENGINE" run --detach --name "$app" --publish 127.0.0.1::8978 "$image" >/dev/null
+port="$("$ENGINE" port "$app" 8978/tcp | head -n 1 | sed 's/.*://')"
 [[ "$port" =~ ^[0-9]+$ ]] || fail 'Nao foi possivel descobrir a porta publicada.'
 
 start=$SECONDS
 status=''
 while ((SECONDS - start < timeout_seconds)); do
-  state="$(docker inspect --format '{{.State.Status}}' "$app" 2>/dev/null || true)"
-  [[ "$state" == 'running' ]] || { docker logs "$app" >&2; fail "Container saiu com estado: ${state:-desconhecido}."; }
+  state="$("$ENGINE" inspect --format '{{.State.Status}}' "$app" 2>/dev/null || true)"
+  [[ "$state" == 'running' ]] || { "$ENGINE" logs "$app" >&2; fail "Container saiu com estado: ${state:-desconhecido}."; }
   status="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${port}/" 2>/dev/null || true)"
   [[ "$status" == '200' ]] && break
   sleep 5
 done
 
 if [[ "$status" != '200' ]]; then
-  docker logs "$app" >&2
+  "$ENGINE" logs "$app" >&2
   fail "Interface web nao respondeu HTTP 200 em ${timeout_seconds}s (ultimo status: ${status:-nenhum})."
 fi
 
-if docker exec "$app" sh -c 'cat /opt/cloudbeaver/workspace/.metadata/.log 2>/dev/null' \
+if "$ENGINE" exec "$app" sh -c 'cat /opt/cloudbeaver/workspace/.metadata/.log 2>/dev/null' \
   | grep -q 'ClassNotFoundException'; then
-  docker exec "$app" sh -c 'tail -n 80 /opt/cloudbeaver/workspace/.metadata/.log' >&2
+  "$ENGINE" exec "$app" sh -c 'tail -n 80 /opt/cloudbeaver/workspace/.metadata/.log' >&2
   fail 'CloudBeaver registrou ClassNotFoundException durante a inicializacao.'
 fi
 

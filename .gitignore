@@ -186,6 +186,8 @@ eggs/
 .eggs/
 lib/
 lib64/
+# Bibliotecas dos scripts de automacao (o lib/ acima vem do modelo Python).
+!tools/scripts/lib/
 parts/
 sdist/
 var/

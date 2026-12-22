@@ -5,11 +5,11 @@
 .DESCRIPTION
     Resolves parameters, gates on EULA acceptance and a generated SQL SA password (both persisted to
     User-scope environment variables, never written to disk in this repo), validates the mounted
-    config as JSON, starts the stack via `docker compose`, polls the health endpoint, and prints the
+    config as JSON, starts the stack via `docker compose` or `podman compose`, polls the health endpoint, and prints the
     two connection strings (data-plane and admin-plane) on success.
 
     No `.env` file is used anywhere in this stack; every value flows through the process environment
-    of this script into `docker compose`.
+    of this script into the compose of the selected runtime (CONTAINER_RUNTIME).
 #>
 [CmdletBinding()]
 param(
@@ -26,6 +26,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Podman ou Docker: CONTAINER_RUNTIME=auto|podman|docker; auto usa o Podman se existir.
+. (Join-Path $PSScriptRoot '../tools/scripts/lib/ContainerRuntime.ps1')
 
 # Resolved via: docker inspect --format '{{index .RepoDigests 0}}' <image>:latest
 $McrPinnedImage = 'mcr.microsoft.com/azure-messaging/servicebus-emulator@sha256:5a96d893b245031740f7d46e0fe5ff282d24b78c4b7d761dd57590f3f010a9b3'
@@ -134,13 +137,13 @@ Push-Location $PSScriptRoot
 try {
     if ($Fresh) {
         Write-Host "Tearing down any existing '$ProjectName' stack and volumes (-Fresh)..."
-        docker compose -p $ProjectName down -v 2>$null
+        compose -p $ProjectName down -v 2>$null
     }
 
     Write-Host "Starting stack '$ProjectName' (image: $resolvedImage, sql: $SqlImage)..."
-    docker compose -p $ProjectName up -d
+    compose -p $ProjectName up -d
     if ($LASTEXITCODE -ne 0) {
-        throw "docker compose up failed with exit code $LASTEXITCODE"
+        throw "compose up failed with exit code $LASTEXITCODE"
     }
 
     $healthUrl = "http://127.0.0.1:$HttpPort/health"
@@ -163,7 +166,7 @@ try {
 
     if (-not $healthy) {
         Write-Error "Emulator did not report healthy within $TimeoutSeconds seconds. Recent logs:"
-        docker compose -p $ProjectName logs --tail 50
+        compose -p $ProjectName logs --tail 50
         exit 1
     }
 

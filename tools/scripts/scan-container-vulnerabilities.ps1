@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Executa scan local de vulnerabilidades em imagem de container com Trivy via Docker.
+Executa scan local de vulnerabilidades em imagem de container com Trivy via Podman ou Docker.
 
 .DESCRIPTION
 Este script reproduz localmente o fluxo de seguranca usado nos workflows do repositorio:
@@ -9,6 +9,11 @@ Este script reproduz localmente o fluxo de seguranca usado nos workflows do repo
 3) Aplica gate de vulnerabilidades CRITICAL corrigiveis
 
 A execucao usa o Trivy em container (aquasec/trivy) e nao requer instalacao local do binario.
+O runtime vem de -ContainerRuntime ou CONTAINER_RUNTIME: auto (padrao) usa o
+Podman se existir, senao o Docker.
+
+.PARAMETER ContainerRuntime
+auto, podman ou docker. Padrao: CONTAINER_RUNTIME ou auto.
 
 .PARAMETER ContextPath
 Pasta da imagem relativa ou absoluta (ex.: k6, node, nginx).
@@ -47,7 +52,7 @@ Padrao: 20m
 
 .PARAMETER TrivyImage
 Imagem do Trivy usada para scan.
-Padrao: aquasec/trivy:0.72.0
+Padrao: docker.io/aquasec/trivy:0.72.0
 
 .PARAMETER OutputDir
 Diretorio local para TAR e relatorio JSON.
@@ -93,7 +98,7 @@ Arquivo JSON com o relatorio do Trivy e codigo de saida do gate de seguranca.
 .NOTES
 Dependencias minimas:
 - PowerShell 7+
-- Docker Engine / Docker Desktop com daemon ativo
+- Podman, ou Docker Engine / Docker Desktop com daemon ativo
 
 Documentacao adicional:
 - .github/AUTOMATION.md
@@ -132,7 +137,11 @@ param(
     [string]$Timeout = '20m',
 
     [Parameter()]
-    [string]$TrivyImage = 'aquasec/trivy:0.72.0',
+    [string]$TrivyImage = 'docker.io/aquasec/trivy:0.72.0',
+
+    [Parameter()]
+    [ValidateSet('auto', 'podman', 'docker')]
+    [string]$ContainerRuntime = $(if ($env:CONTAINER_RUNTIME) { $env:CONTAINER_RUNTIME } else { 'auto' }),
 
     [Parameter()]
     [string]$OutputDir = 'artifacts/security-local',
@@ -180,12 +189,12 @@ function Show-Usage {
 scan-container-vulnerabilities.ps1
 
 Finalidade:
-- Executar scan local de vulnerabilidades com Trivy (via Docker) para uma imagem.
+- Executar scan local de vulnerabilidades com Trivy (via Podman ou Docker) para uma imagem.
 - Reproduzir localmente o gate CRITICAL corrigivel do workflow.
 
 Dependencias minimas:
 - PowerShell 7+
-- Docker ativo
+- Podman ou Docker ativo
 
 Uso:
     ./tools/scripts/scan-container-vulnerabilities.ps1 -ContextPath <pasta-imagem> [opcoes]
@@ -200,7 +209,8 @@ Opcoes principais:
     -IgnoreUnfixed <bool>     Ignora vulnerabilidades sem fix (padrao: true)
     -GateCritical <bool>      Aplica gate para CRITICAL corrigivel (padrao: true)
     -Timeout <value>          Timeout do Trivy (padrao: 20m)
-    -TrivyImage <ref>         Imagem Trivy (padrao: aquasec/trivy:0.72.0)
+    -TrivyImage <ref>         Imagem Trivy (padrao: docker.io/aquasec/trivy:0.72.0)
+    -ContainerRuntime <nome>  auto | podman | docker (padrao: CONTAINER_RUNTIME ou auto)
     -OutputDir <path>         Compatibilidade legada. Ignorado; usa <repo>/artifacts/security-local
     -CacheDir <path>          Compatibilidade legada. Ignorado; usa <repo>/artifacts/security-local/trivy-cache
     -DbCachePolicy <mode>     Politica de cache: auto | reuse | refresh (padrao: auto)
@@ -278,9 +288,12 @@ if ($OutputDir -ne 'artifacts/security-local' -or $CacheDir -ne 'artifacts/secur
 $ignoreUnfixedEnabled = ConvertTo-Boolean -Value $IgnoreUnfixed -ParameterName 'IgnoreUnfixed'
 $gateCriticalEnabled = ConvertTo-Boolean -Value $GateCritical -ParameterName 'GateCritical'
 
-$dockerCommand = Get-Command docker -ErrorAction SilentlyContinue
-if ($null -eq $dockerCommand) {
-    Write-Error 'Docker nao encontrado no PATH. Instale/ative Docker e tente novamente.'
+. (Join-Path $PSScriptRoot 'lib/ContainerRuntime.ps1')
+try {
+    $runtime = Resolve-ContainerRuntime -Requested $ContainerRuntime
+}
+catch {
+    Write-Error "$($_.Exception.Message) Instale/ative Podman ou Docker e tente novamente."
     exit 3
 }
 
@@ -327,6 +340,7 @@ $jsonFileName = "trivy-$ImageName-$safeTag.json"
 $tarPath = Join-Path -Path $resolvedOutputDir -ChildPath $tarFileName
 $jsonPath = Join-Path -Path $resolvedOutputDir -ChildPath $jsonFileName
 
+Write-Host "[scan] runtime: $runtime"
 Write-Host "[scan] contexto: $resolvedContextPath"
 Write-Host "[scan] imagem local: $localImageRef"
 Write-Host "[scan] output: $jsonPath"
@@ -335,7 +349,7 @@ Write-Host "[scan] politica cache db: $DbCachePolicy"
 
 if (-not $SkipBuild) {
     Write-Host '[build] construindo imagem local...'
-    & docker build --pull --platform $Platform --file $resolvedDockerfilePath --tag $localImageRef $resolvedContextPath
+    & $runtime build --pull --platform $Platform --file $resolvedDockerfilePath --tag $localImageRef $resolvedContextPath
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Falha no build da imagem: $localImageRef"
         exit $LASTEXITCODE
@@ -346,7 +360,7 @@ Write-Host '[pack] exportando imagem para TAR...'
 if (Test-Path -LiteralPath $tarPath -PathType Leaf) {
     Remove-Item -LiteralPath $tarPath -Force
 }
-& docker save -o $tarPath $localImageRef
+& $runtime save -o $tarPath $localImageRef
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Falha ao exportar imagem para TAR: $tarPath"
     exit $LASTEXITCODE
@@ -366,7 +380,7 @@ if ($DbCachePolicy -eq 'reuse') {
 
 if ($DbCachePolicy -eq 'refresh') {
     Write-Host '[trivy] atualizando banco de vulnerabilidades no cache local...'
-    & docker run --rm `
+    & $runtime run --rm `
         -e TRIVY_DISABLE_VEX_NOTICE=true `
         -v $cacheMount `
         $TrivyImage image `
@@ -382,7 +396,7 @@ if ($DbCachePolicy -eq 'refresh') {
 }
 
 Write-Host '[trivy] gerando relatorio JSON...'
-& docker run --rm `
+& $runtime run --rm `
     -e TRIVY_DISABLE_VEX_NOTICE=true `
     -v $dockerMount `
     -v $cacheMount `

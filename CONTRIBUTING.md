@@ -2,7 +2,7 @@
 
 ## Pré-requisitos
 
-- Docker / BuildKit
+- Podman 4+ ou Docker com BuildKit; `CONTAINER_RUNTIME=auto|podman|docker` escolhe o runtime nos scripts (`auto` usa o Podman se existir)
 - PowerShell 7+
 - `uv` para ferramentas Python em `tools/`
 - `gh` CLI autenticado para automações GitHub
@@ -18,7 +18,7 @@
 
 ## Hook de secrets
 
-O Gitleaks executa exclusivamente em container Docker com a imagem fixa
+O Gitleaks executa exclusivamente em container (Podman ou Docker) com a imagem fixa
 `lzocateli/gitleaks:8.30.1`; não instale o executável no host. Após clonar,
 configure o hook uma vez na raiz:
 
@@ -27,7 +27,7 @@ configure o hook uma vez na raiz:
 ```
 
 O comando apenas configura `core.hooksPath=.githooks`. O pre-commit bloqueia
-commits quando Docker não está disponível ou quando encontra secrets staged.
+commits quando nem Podman nem Docker estão disponíveis ou quando encontra secrets staged.
 
 ## Validações mínimas
 
