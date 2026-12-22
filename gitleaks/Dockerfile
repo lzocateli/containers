@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
+FROM docker.io/library/golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 
 ARG GITLEAKS_VERSION=v8.30.1
 ARG X_CRYPTO_VERSION=v0.62.0
@@ -16,7 +16,7 @@ RUN apk add --no-cache git \
   && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X=github.com/zricethezav/gitleaks/v8/version.Version=${GITLEAKS_VERSION}" -o /out/gitleaks . \
   && apk del git
 
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS runtime
+FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS runtime
 
 # O comando `gitleaks git` executa `git log`; sem o git o scan de historico falha.
 # safe.directory: o repositorio montado pertence ao usuario do host, nao ao root
