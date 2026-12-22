@@ -4,7 +4,7 @@ set -Eeuo pipefail
 PROGRAM_NAME=""
 SCRIPT_DIR=""
 # Nome completo do registry: o Podman nao resolve nomes curtos sem configuracao.
-readonly GITLEAKS_IMAGE="${GITLEAKS_IMAGE:-docker.io/lzocateli/gitleaks:8.30.1}"
+readonly GITLEAKS_IMAGE="${GITLEAKS_IMAGE:-docker.io/lzocateli/gitleaks:8.30.1-v1}"
 REPOSITORY_ROOT=""
 PROGRAM_NAME="$(basename -- "$0")"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

@@ -19,7 +19,7 @@
 ## Hook de secrets
 
 O Gitleaks executa exclusivamente em container (Podman ou Docker) com a imagem fixa
-`lzocateli/gitleaks:8.30.1`; não instale o executável no host. Após clonar,
+`docker.io/lzocateli/gitleaks:8.30.1-v1`; não instale o executável no host. Após clonar,
 configure o hook uma vez na raiz:
 
 ```powershell
