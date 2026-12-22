@@ -14,6 +14,19 @@ RUN apt-get update \
 	&& DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
 	&& rm -rf /var/lib/apt/lists/*
 
+# proxy-addr 2.0.8 corrige CVE-2026-90711; o P3X 2026.10.100 ainda empacota a 2.0.7.
+# As dependencias (forwarded 0.2.0, ipaddr.js 1.9.1) sao as mesmas, entao so o pacote muda.
+ARG PROXY_ADDR_VERSION=2.0.8
+RUN cd /tmp \
+	&& npm pack "proxy-addr@${PROXY_ADDR_VERSION}" --silent \
+	&& dir=/usr/local/lib/node_modules/p3x-redis-ui/node_modules/proxy-addr \
+	&& test -f "$dir/package.json" \
+	&& rm -rf "$dir" \
+	&& mkdir -p "$dir" \
+	&& tar -xzf "proxy-addr-${PROXY_ADDR_VERSION}.tgz" -C "$dir" --strip-components=1 \
+	&& rm -f "proxy-addr-${PROXY_ADDR_VERSION}.tgz" \
+	&& npm cache clean --force
+
 RUN mkdir -p /settings \
 	&& chown 10001:0 /settings \
 	&& chmod 0770 /settings

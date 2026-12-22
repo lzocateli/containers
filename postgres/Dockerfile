@@ -38,7 +38,8 @@ ARG IMAGE_VERSION="18.4-pgvector0.8.6-bookworm-r1"
 
 # Pacotes do sistema com correcoes de seguranca publicadas depois da base fixada.
 # PostgreSQL e libpq ficam travados: a versao 18.4 faz parte do contrato da tag.
-RUN apt-mark hold $(dpkg-query -W -f '${Package}\n' 'postgresql*' 'libpq*' 2>/dev/null) >/dev/null \
+RUN apt-mark hold $(dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'postgresql*' 'libpq*' 2>/dev/null \
+		| awk '$1 == "installed" {print $2}') >/dev/null \
 	&& apt-get update \
 	&& DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
 	&& rm -rf /var/lib/apt/lists/*
