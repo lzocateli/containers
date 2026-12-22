@@ -152,8 +152,9 @@ porque nao existe um processo persistente para monitorar.
 - Prefira `--read-only` e mounts `:ro`.
 - Nao monte o socket Docker nem use `--privileged`.
 - Nao inclua `.git`, `.env` ou credenciais no build context.
-- O usuario upstream e `root` para preservar compatibilidade de leitura com
-  clones e mounts de consumidores; a imagem nao instala shell administrativo nem
+- O usuario e `root`, declarado com `USER root`, para preservar a leitura de
+  clones e mounts de consumidores: com Docker rootful, um usuario comum nao leria
+  arquivos `0600` do host, como `.env`, e o scan `dir` os ignoraria; a imagem nao instala shell administrativo nem
   compilador. O cliente `git` existe somente para ler o historico local; nao ha
   cliente SSH e o scan nao precisa de rede.
 - `safe.directory = *` vale apenas dentro do container e serve para ler clones

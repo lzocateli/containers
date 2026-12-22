@@ -78,12 +78,13 @@ version_output="$("$DOCKER_COMMAND" run --rm --read-only "$image_ref" version)"
 [[ "$version_output" == *"v8.30.1"* ]] || fail "versao Gitleaks inesperada: $version_output"
 
 host_path() {
+  local path="$1"
   if command -v wslpath >/dev/null 2>&1; then
-    wslpath -w "$1"
+    wslpath -w "$path"
   elif command -v cygpath >/dev/null 2>&1; then
-    cygpath -w "$1"
+    cygpath -w "$path"
   else
-    printf '%s\n' "$1"
+    printf '%s\n' "$path"
   fi
 }
 

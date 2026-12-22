@@ -36,5 +36,10 @@ LABEL org.opencontainers.image.title="lzocateli/gitleaks" \
 
 WORKDIR /repo
 
+# root e contrato desta imagem: no modo `dir` com Docker rootful, um usuario
+# comum nao leria arquivos 0600 do host (ex.: .env) e o scan os ignoraria. Com
+# Podman rootless, root no container e o usuario do host. Monte o repo como `ro`.
+USER root
+
 ENTRYPOINT ["gitleaks"]
 CMD ["version"]
