@@ -6,20 +6,20 @@ SPDX-License-Identifier: MIT
 # Gitea rootless para o homelab
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fgitea-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.27.3--rootless--v1-2E7D32)
-![Base](https://img.shields.io/badge/base-gitea%3A1.27.3--rootless-555555?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/version-28.5.0--rootless--v1-2E7D32)
+![Base](https://img.shields.io/badge/base-gitea%3A28.5.0--rootless-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-2088FF)](https://github.com/lzocateli/containers/actions/workflows/validate-images.yml)
 
-Gitea 1.27.3 rootless baseado na imagem oficial, com `apk upgrade` dos pacotes Alpine. Usado na VM `vm-monitor` (VMID 310) como servidor Git e mirror de repositórios GitHub/GitLab.
+Gitea 28.5.0 rootless baseado na imagem oficial, com `apk upgrade` dos pacotes Alpine. Usado na VM `vm-monitor` (VMID 310) como servidor Git e mirror de repositórios GitHub/GitLab.
 
 ## Referência da imagem
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/gitea:1.27.3-rootless-v1` |
-| Imagem base | `gitea/gitea:1.27.3-rootless` (fixada por digest) |
+| Imagem | `lzocateli/gitea:28.5.0-rootless-v1` |
+| Imagem base | `gitea/gitea:28.5.0-rootless` (fixada por digest) |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `1000:1000` |
 | Entry point | `/usr/bin/dumb-init -- /usr/local/bin/docker-entrypoint.sh` |
@@ -31,7 +31,7 @@ Gitea 1.27.3 rootless baseado na imagem oficial, com `apk upgrade` dos pacotes A
 
 ### Incluído
 
-- Gitea 1.27.3 rootless oficial.
+- Gitea 28.5.0 rootless oficial.
 - Pacotes Alpine atualizados no build (brotli e openssh).
 
 ### Não incluído
@@ -42,8 +42,8 @@ Gitea 1.27.3 rootless baseado na imagem oficial, com `apk upgrade` dos pacotes A
 ## Início rápido
 
 ```bash
-docker pull lzocateli/gitea:1.27.3-rootless-v1
-docker run --rm --entrypoint gitea lzocateli/gitea:1.27.3-rootless-v1 --version
+docker pull lzocateli/gitea:28.5.0-rootless-v1
+docker run --rm --entrypoint gitea lzocateli/gitea:28.5.0-rootless-v1 --version
 ```
 
 ## Configuração
@@ -75,7 +75,7 @@ Forneça secrets somente no runtime (env file protegido no host, `--secret` ou v
 
 ## Inicialização e ciclo de vida
 
-Na inicialização o Gitea migra o schema do banco. Faça `gitea dump` e `pg_dump` antes de trocar de versão; o salto 1.23 → 1.27 é suportado diretamente pelo Gitea.
+Na inicialização o Gitea migra o schema do banco. Faça `gitea dump` e `pg_dump` antes de trocar de versão; o salto 1.23 → 1.27 é suportado diretamente pelo Gitea. A 28.x (sucessora da 1.27) muda o egress das operações Git de rede para um proxy interno: confira as configurações de proxy e egress no `app.ini` e valide os mirrors logo depois de implantar.
 
 ## Segurança
 
@@ -89,7 +89,7 @@ Na inicialização o Gitea migra o schema do banco. Faça `gitea dump` e `pg_dum
 docker build \
   --pull \
   --platform linux/amd64 \
-  --tag lzocateli/gitea:1.27.3-rootless-v1 \
+  --tag lzocateli/gitea:28.5.0-rootless-v1 \
   gitea
 ```
 
@@ -97,6 +97,7 @@ docker build \
 
 | Tag | Mutabilidade | Compatibilidade | Uso recomendado |
 | --- | --- | --- | --- |
+| `28.5.0-rootless-v1` | Imutável | Gitea 28.5.0 (nova numeração após a 1.27); migração automática a partir de 1.27 | Produção |
 | `1.27.3-rootless-v1` | Imutável | Gitea 1.27.x; migração automática a partir de 1.23 | Produção |
 
 O sufixo `-vN` identifica revisões do wrapper sobre a mesma versão upstream. Atualizações chegam por PR do Dependabot e são publicadas com nova tag.
@@ -107,7 +108,7 @@ O CI constrói a imagem, executa o Trivy e bloqueia vulnerabilidades CRITICAL co
 
 ## Publicação
 
-Use **Actions > Publicar imagem de container > Run workflow** com `context_path=gitea`, `image_name=gitea`, `image_tag=1.27.3-rootless-v1`, `dockerfile=Dockerfile` e `platforms=linux/amd64`.
+Use **Actions > Publicar imagem de container > Run workflow** com `context_path=gitea`, `image_name=gitea`, `image_tag=28.5.0-rootless-v1`, `dockerfile=Dockerfile` e `platforms=linux/amd64`.
 
 ## Operação
 
@@ -122,10 +123,11 @@ Deploy: `pve/pve03/vm-monitor/deploy/02-gitea.sh` no repositório `lzocateli/pro
 | Componente | Versão | Licença | Fonte |
 | --- | --- | --- | --- |
 | Conteúdo original deste repositório | Atual | MIT | `https://github.com/lzocateli/containers` |
-| Gitea | 1.27.3 | MIT | `https://github.com/go-gitea/gitea` |
+| Gitea | 28.5.0 | MIT | `https://github.com/go-gitea/gitea` |
 
 O badge MIT descreve somente o conteúdo original deste repositório. A imagem inclui componentes de terceiros que permanecem sujeitos aos termos e avisos de suas fontes. Consulte a [política de licenciamento](https://github.com/lzocateli/containers/blob/main/LICENSING.md).
 
 ## Histórico de alterações
 
+- `28.5.0-rootless-v1`: atualiza para Gitea 28.5.0. O Gitea trocou a numeração (1.27.3 → 28.0.0) e a v28 traz mudanças incompatíveis: operações Git de rede passam por um proxy interno com novas configurações de egress (afeta pull e push mirrors) e `RUN_RETENTION_DAYS` apaga execuções antigas de Actions. Revise o `app.ini` antes de implantar.
 - `1.27.3-rootless-v1`: Dockerfile movido do repositório `lzocateli/proxmox` (antes `1.23-rootless`).
