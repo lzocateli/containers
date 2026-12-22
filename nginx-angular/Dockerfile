@@ -3,7 +3,7 @@ ARG BASE_IMAGE=docker.io/lzocateli/nginx:1.28.0-bookworm-v1
 
 FROM ${BASE_IMAGE}
 
-ARG NGINX_ANGULAR_VERSION=1.28.0-bookworm-r3
+ARG NGINX_ANGULAR_VERSION=1.28.0-bookworm-v1
 
 LABEL org.opencontainers.image.title="lzocateli/nginx-angular" \
   org.opencontainers.image.description="NGINX para aplicações Angular, com fragmentos reutilizáveis de configuração de proxy e compressão." \
