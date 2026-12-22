@@ -6,7 +6,8 @@ usage() {
 Valida uma imagem promtool ja construida.
 
 Dependencias:
-  Bash 4.4+ e Docker 24+ (ou Podman 4+) com acesso ao daemon.
+  Bash 4.4+ e Docker 24+ ou Podman 4+.
+  CONTAINER_RUNTIME=docker|podman forca o runtime; sem ela, usa o que tem a imagem local.
 
 Uso:
   smoke-test.sh --image REFERENCIA
@@ -47,15 +48,28 @@ while (($# > 0)); do
 done
 
 [[ -n "$image_ref" ]] || fail "--image e obrigatorio"
-if command -v docker.exe >/dev/null 2>&1; then
-  ENGINE=docker.exe
-elif command -v docker >/dev/null 2>&1; then
-  ENGINE=docker
-elif command -v podman >/dev/null 2>&1; then
-  ENGINE=podman
-else
-  fail "Docker 24+ ou Podman 4+ nao foi encontrado"
-fi
+# Runtime: CONTAINER_RUNTIME=docker|podman forca um deles; sem a variavel, usa o
+# runtime em que a imagem local existe (docker.exe, docker e podman, nessa ordem).
+select_engine() {
+  local candidate
+  case "${CONTAINER_RUNTIME:-}" in
+    docker|podman)
+      command -v "$CONTAINER_RUNTIME" >/dev/null 2>&1 || fail "$CONTAINER_RUNTIME nao foi encontrado no PATH"
+      ENGINE="$CONTAINER_RUNTIME"
+      return 0
+      ;;
+    "") ;;
+    *) fail "CONTAINER_RUNTIME invalido: $CONTAINER_RUNTIME (use docker ou podman)" ;;
+  esac
+  for candidate in docker.exe docker podman; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" image inspect "$image_ref" >/dev/null 2>&1; then
+      ENGINE="$candidate"
+      return 0
+    fi
+  done
+  fail "imagem local nao encontrada no Docker nem no Podman: $image_ref"
+}
+select_engine
 
 "$ENGINE" image inspect "$image_ref" >/dev/null 2>&1 || fail "imagem local nao encontrada: $image_ref"
 

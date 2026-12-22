@@ -1,13 +1,14 @@
 <#
 .SYNOPSIS
-Configura o hook Gitleaks Docker-only no clone atual.
+Configura o hook Gitleaks em container (Podman ou Docker) no clone atual.
 .DESCRIPTION
-Configura apenas core.hooksPath=.githooks. O hook executa a imagem fixa
-lzocateli/gitleaks:8.30.1 e não instala ferramentas no host.
+Configura apenas core.hooksPath=.githooks. O hook executa a imagem fixa do
+Gitleaks com Podman ou Docker (CONTAINER_RUNTIME=auto|podman|docker; auto usa o
+Podman se existir) e não instala ferramentas no host.
 .EXAMPLE
 ./tools/scripts/install-gitleaks-hook.ps1
 .NOTES
-Requer Git, PowerShell 7 e Docker disponíveis no host.
+Requer Git, PowerShell 7 e Podman ou Docker disponíveis no host.
 #>
 #requires -Version 7.0
 [CmdletBinding(PositionalBinding = $false)]
@@ -23,8 +24,9 @@ if ($RemainingArguments.Count -gt 0) { throw "Argumento desconhecido. Use --help
 $root = [IO.Path]::GetFullPath($RepositoryRoot)
 if (-not (Test-Path -LiteralPath (Join-Path $root '.git'))) { throw "Nao e um clone Git: $root" }
 if ($null -eq (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git nao foi encontrado no PATH.' }
-if ($null -eq (Get-Command docker -ErrorAction SilentlyContinue)) { throw 'Docker nao foi encontrado no PATH.' }
+. (Join-Path $PSScriptRoot 'lib/ContainerRuntime.ps1')
+$runtime = Resolve-ContainerRuntime
 
 & git -C $root config --local core.hooksPath .githooks
 if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel configurar core.hooksPath.' }
-Write-Output 'Hook Gitleaks configurado via Docker: core.hooksPath=.githooks'
+Write-Output "Hook Gitleaks configurado via ${runtime}: core.hooksPath=.githooks"

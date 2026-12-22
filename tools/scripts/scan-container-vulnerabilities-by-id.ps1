@@ -42,7 +42,10 @@ Padrao: 20m
 
 .PARAMETER TrivyImage
 Imagem Trivy usada no scan.
-Padrao: aquasec/trivy:0.70.0
+Padrao: docker.io/aquasec/trivy:0.72.0
+
+.PARAMETER ContainerRuntime
+auto, podman ou docker, repassado ao scan. Padrao: CONTAINER_RUNTIME ou auto.
 
 .PARAMETER OutputDir
 Diretorio de saida para TAR e JSON.
@@ -82,7 +85,7 @@ Argumentos adicionais para compatibilidade com --help literal.
 .NOTES
 Dependencias minimas:
 - PowerShell 7+
-- Docker ativo
+- Podman ou Docker ativo
 
 Documentacao adicional:
 - .github/AUTOMATION.md
@@ -115,7 +118,11 @@ param(
     [string]$Timeout = '20m',
 
     [Parameter()]
-    [string]$TrivyImage = 'aquasec/trivy:0.72.0',
+    [string]$TrivyImage = 'docker.io/aquasec/trivy:0.72.0',
+
+    [Parameter()]
+    [ValidateSet('auto', 'podman', 'docker')]
+    [string]$ContainerRuntime = $(if ($env:CONTAINER_RUNTIME) { $env:CONTAINER_RUNTIME } else { 'auto' }),
 
     [Parameter()]
     [string]$OutputDir = 'artifacts/security-local',
@@ -159,6 +166,7 @@ Opcoes principais:
   -SkipBuild                     Nao executa build local
     -CacheDir <path>               Compatibilidade legada. Ignorado; usa <repo>/artifacts/security-local/trivy-cache
     -DbCachePolicy <mode>          Politica de cache: auto | reuse | refresh
+    -ContainerRuntime <nome>       auto | podman | docker (padrao: CONTAINER_RUNTIME ou auto)
   --help                         Exibe esta ajuda
 
 Exemplos:
@@ -327,7 +335,9 @@ function Invoke-ScanScript {
         '-CacheDir',
         $CacheDir,
         '-DbCachePolicy',
-        $DbCachePolicy
+        $DbCachePolicy,
+        '-ContainerRuntime',
+        $ContainerRuntime
     )
 
     if ($SkipBuildRequested) {

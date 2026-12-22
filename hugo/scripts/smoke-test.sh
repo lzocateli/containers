@@ -6,7 +6,8 @@ usage() {
 Valida funcionalmente uma imagem Hugo Extended já construída.
 
 Dependências:
-  Bash 4.4+ e Docker 24+ com acesso ao daemon.
+  Bash 4.4+ e Docker 24+ ou Podman 4+.
+  CONTAINER_RUNTIME=docker|podman forca o runtime; sem ela, usa o que tem a imagem local.
 
 Uso:
   smoke-test.sh --image REFERENCIA
@@ -48,8 +49,29 @@ while (($# > 0)); do
 done
 
 [[ -n "$image_ref" ]] || fail "--image é obrigatório"
-command -v docker >/dev/null 2>&1 || fail "Docker 24+ não foi encontrado"
-docker image inspect "$image_ref" >/dev/null 2>&1 || fail "imagem local não encontrada: $image_ref"
+# Runtime: CONTAINER_RUNTIME=docker|podman forca um deles; sem a variavel, usa o
+# runtime em que a imagem local existe (docker.exe, docker e podman, nessa ordem).
+select_engine() {
+  local candidate
+  case "${CONTAINER_RUNTIME:-}" in
+    docker|podman)
+      command -v "$CONTAINER_RUNTIME" >/dev/null 2>&1 || fail "$CONTAINER_RUNTIME nao foi encontrado no PATH"
+      ENGINE="$CONTAINER_RUNTIME"
+      return 0
+      ;;
+    "") ;;
+    *) fail "CONTAINER_RUNTIME invalido: $CONTAINER_RUNTIME (use docker ou podman)" ;;
+  esac
+  for candidate in docker.exe docker podman; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" image inspect "$image_ref" >/dev/null 2>&1; then
+      ENGINE="$candidate"
+      return 0
+    fi
+  done
+  fail "imagem local nao encontrada no Docker nem no Podman: $image_ref"
+}
+select_engine
+"$ENGINE" image inspect "$image_ref" >/dev/null 2>&1 || fail "imagem local não encontrada: $image_ref"
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 fixture_dir="$(cd -- "$script_dir/../tests/fixture" && pwd)"
@@ -60,26 +82,26 @@ if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]]; then
 fi
 
 output_volume="hugo-smoke-${RANDOM}-$$"
-docker volume create "$output_volume" >/dev/null
-trap 'docker volume rm --force "$output_volume" >/dev/null 2>&1 || true' EXIT
+"$ENGINE" volume create "$output_volume" >/dev/null
+trap '"$ENGINE" volume rm --force "$output_volume" >/dev/null 2>&1 || true' EXIT
 
-configured_user="$(docker image inspect --format '{{.Config.User}}' "$image_ref")"
+configured_user="$("$ENGINE" image inspect --format '{{.Config.User}}' "$image_ref")"
 [[ "$configured_user" == "hugo" ]] || fail "usuário padrão inesperado: ${configured_user:-root}"
 
-version_output="$(docker run --rm --read-only "$image_ref" version)"
+version_output="$("$ENGINE" run --rm --read-only "$image_ref" version)"
 [[ "$version_output" =~ ^hugo\ v[0-9]+\.[0-9]+\.[0-9]+ ]] || fail "versão Hugo inesperada: $version_output"
 [[ "$version_output" == *"extended"* ]] || fail "a edição Hugo Extended é obrigatória"
 
-runtime_uid="$(docker run --rm --read-only --entrypoint id "$image_ref" -u)"
-runtime_gid="$(docker run --rm --read-only --entrypoint id "$image_ref" -g)"
-docker run --rm \
+runtime_uid="$("$ENGINE" run --rm --read-only --entrypoint id "$image_ref" -u)"
+runtime_gid="$("$ENGINE" run --rm --read-only --entrypoint id "$image_ref" -g)"
+"$ENGINE" run --rm \
   --user 0:0 \
   --volume "$output_volume:/out" \
   --entrypoint /bin/sh \
   "$image_ref" \
   -c "chown $runtime_uid:$runtime_gid /out"
 
-docker run --rm \
+"$ENGINE" run --rm \
   --read-only \
   --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
   --volume "$fixture_mount:/src:ro" \
@@ -91,7 +113,7 @@ docker run --rm \
   --noBuildLock \
   --minify
 
-docker run --rm \
+"$ENGINE" run --rm \
   --read-only \
   --volume "$output_volume:/out:ro" \
   --entrypoint /bin/sh \

@@ -69,7 +69,7 @@ Para usar a imagem Microsoft diretamente durante desenvolvimento local:
 | `Dockerfile`          | Fixa o emulador por digest; embute uma topologia mínima de fallback.                                              |
 | `Config.default.json` | Uma fila e um tópico/assinatura — usados apenas quando nenhum config é montado via bind mount.                    |
 | `docker-compose.yml`  | Emulador + SQL (backing store), totalmente parametrizado, portas em `127.0.0.1`.                                  |
-| `sb-up.ps1`           | Sobe o stack: valida EULA/senha/config, `docker compose up -d`, aguarda `/health`, imprime as connection strings. |
+| `sb-up.ps1`           | Sobe o stack: valida EULA/senha/config, `compose up -d` (Podman ou Docker), aguarda `/health`, imprime as connection strings. |
 | `sb-down.ps1`         | Derruba o stack (`-Fresh` remove volumes, forçando reconstrução limpa da topologia).                              |
 | `sb-smoke.ps1`        | Envia e recebe uma mensagem de teste numa fila ou tópico/assinatura informados pelo chamador.                     |
 | `tools/sb-smoke/`     | Console .NET usado por `sb-smoke.ps1` — não conhece nenhuma topologia específica de aplicação.                    |
@@ -113,7 +113,7 @@ A senha SQL e gerada pelo `sb-up.ps1` e armazenada somente na variavel de ambien
 
 ## Inicializacao e ciclo de vida
 
-`sb-up.ps1` valida EULA, senha e JSON, executa `docker compose up -d`, aguarda `/health` e imprime as connection strings de desenvolvimento. `sb-down.ps1` encerra o stack; com `-Fresh`, tambem remove volumes. `sb-smoke.ps1` valida o round-trip de uma fila ou topico/assinatura.
+`sb-up.ps1` valida EULA, senha e JSON, executa `compose up -d`, aguarda `/health` e imprime as connection strings de desenvolvimento. Os scripts usam `podman compose` ou `docker compose` conforme `CONTAINER_RUNTIME` (`auto`, o padrao, usa o Podman se existir). `sb-down.ps1` encerra o stack; com `-Fresh`, tambem remove volumes. `sb-smoke.ps1` valida o round-trip de uma fila ou topico/assinatura.
 
 ## Rodar localmente
 

@@ -14,6 +14,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# Podman ou Docker: CONTAINER_RUNTIME=auto|podman|docker; auto usa o Podman se existir.
+. (Join-Path $PSScriptRoot '../tools/scripts/lib/ContainerRuntime.ps1')
+
 # Defaults below only need to satisfy compose-file interpolation for `down` — they do not affect
 # which containers get stopped/removed, since `down` identifies them by project name/labels.
 if (-not $env:SB_IMAGE) { $env:SB_IMAGE = 'mcr.microsoft.com/azure-messaging/servicebus-emulator:latest' }
@@ -28,11 +31,11 @@ Push-Location $PSScriptRoot
 try {
     if ($Fresh) {
         Write-Host "Stopping stack '$ProjectName' and removing volumes (-Fresh)..."
-        docker compose -p $ProjectName down -v
+        compose -p $ProjectName down -v
     }
     else {
         Write-Host "Stopping stack '$ProjectName'..."
-        docker compose -p $ProjectName down
+        compose -p $ProjectName down
     }
 }
 finally {
