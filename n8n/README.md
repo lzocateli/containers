@@ -111,7 +111,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `pve/pve02/vm-nginx/deploy/03-n8n.sh` no repositório `lzocateli/proxmox`. Rollback: restaurar o dump do banco e voltar para a tag anterior.
+Deploy: unidade Quadlet rootless do catálogo `vm_nginx.yml` em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, `deploy/03-n8n.sh` do `lzocateli/proxmox`, arquivado). Rollback: restaurar o dump do banco e voltar para a tag anterior.
 
 ## Limitações conhecidas
 

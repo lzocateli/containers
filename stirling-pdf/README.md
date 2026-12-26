@@ -111,11 +111,12 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `pve/pve02/vm-nginx/deploy/06-stirling-pdf.sh` no repositório `lzocateli/proxmox`. Backup de `/configs` antes de atualizar.
+Deploy: unidade Quadlet rootless do catálogo `vm_nginx.yml` em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, `deploy/06-stirling-pdf.sh` do `lzocateli/proxmox`, arquivado). Backup de `/configs` antes de atualizar.
 
 ## Limitações conhecidas
 
 - Imagem grande (Java, LibreOffice, Tesseract e Python).
+- CVE-2026-59414 (CRITICAL, `spring-boot-security` 4.1.2) vem da imagem oficial e está como exceção temporária do gate Trivy em `tools/container-images.json`. A correção está no Spring Boot 4.1.3, mas nenhuma release do Stirling-PDF a trouxe até a 3.6.3 (2026-12-24). No homelab o app roda sem login e só na LAN, atrás do nginx. Atualize para a primeira release com Spring Boot 4.1.3 ou mais novo e remova a exceção (revisão até 2027-01-31).
 
 ## Licenças e fontes
 

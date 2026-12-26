@@ -111,7 +111,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `04-podman-exporter.sh` (vm-postgres), `09-podman-exporter.sh` (vm-nginx) e `05-podman-exporter.sh` (vm-monitor) no repositório `lzocateli/proxmox`. Para atualizar, ajuste o commit e o checksum em `ADD` e regenere `go.mod`/`go.sum`.
+Deploy: unidade Quadlet rootless `vm_podman_exporter`, comum às três VMs, em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, os `deploy/0N-podman-exporter.sh` do `lzocateli/proxmox`, arquivados). Para atualizar, ajuste o commit e o checksum em `ADD` e regenere `go.mod`/`go.sum`.
 
 ## Limitações conhecidas
 
