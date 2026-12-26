@@ -322,7 +322,9 @@
       "dockerfile": "Dockerfile",
       "platforms": ["linux/amd64"],
       "scanPlatform": "linux/amd64",
-      "validation": "build"
+      "validation": "build",
+      "trivyIgnoreVulnerabilities": ["CVE-2026-59414"],
+      "reason": "CRITICAL no spring-boot-security 4.1.2 da imagem oficial (corrigido no Spring Boot 4.1.3, que exige Spring Framework 7.0.11 e Security 7.1.3); até a 3.6.3 (2026-12-24) não há release do Stirling-PDF com a correção. O homelab roda sem login, só na LAN atrás do nginx. Rever em 2027-01-31 ou na próxima release."
     },
     {
       "id": "dotnet-sdk-aot",
