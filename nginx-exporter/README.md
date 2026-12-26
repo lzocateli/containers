@@ -6,20 +6,21 @@ SPDX-License-Identifier: MIT
 # nginx-exporter
 
 ![Docker Hub](https://img.shields.io/badge/image-lzocateli%2Fnginx--exporter-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.5.4--v1-2E7D32)
+![Version](https://img.shields.io/badge/version-1.5.4--v2-2E7D32)
 ![Base](https://img.shields.io/badge/base-nginx%2Fnginx--prometheus--exporter%3A1.5.4-555555?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64-607D8B)
 ![Repository code license](https://img.shields.io/badge/repository_code-MIT-1565C0)
 ![Build](https://img.shields.io/badge/build-validado-success)
 
-NGINX Prometheus exporter 1.5.4 oficial, fixado por digest.
+NGINX Prometheus exporter 1.5.4 oficial (binário fixado por digest) sobre a base `quay.io/prometheus/busybox`, que traz `/bin/wget` para o healthcheck. A imagem oficial é distroless e não permite healthcheck dentro do container.
 
 ## Referência da imagem
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/nginx-exporter:1.5.4-v1` |
-| Imagem base | `nginx/nginx-prometheus-exporter:1.5.4` (fixada por digest) |
+| Imagem | `lzocateli/nginx-exporter:1.5.4-v2` |
+| Imagem base | `quay.io/prometheus/busybox` (fixada por digest); binário de `nginx/nginx-prometheus-exporter:1.5.4` (fixado por digest) |
+| Healthcheck sugerido | `/bin/wget -q -O /dev/null -T 10 http://127.0.0.1:9113/metrics` |
 | Plataformas | `linux/amd64` |
 | Usuário padrão | `1001:1001` |
 | Entry point | `/usr/bin/nginx-prometheus-exporter` |
@@ -31,7 +32,7 @@ NGINX Prometheus exporter 1.5.4 oficial, fixado por digest.
 
 ```bash
 docker run -d --name nginx-exporter -p 9113:9113 \
-  lzocateli/nginx-exporter:1.5.4-v1 \
+  lzocateli/nginx-exporter:1.5.4-v2 \
   --nginx.scrape-uri=http://nginx:8080/stub_status
 ```
 
@@ -58,14 +59,15 @@ Processo único em primeiro plano. Verifique a saúde com `GET http://<host>:911
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/nginx-exporter:1.5.4-v1 nginx-exporter
+docker build --pull --tag lzocateli/nginx-exporter:1.5.4-v2 nginx-exporter
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Uso recomendado |
 | --- | --- | --- |
-| `1.5.4-v1` | Imutável | Produção no homelab |
+| `1.5.4-v2` | Imutável | Produção no homelab (com wget para healthcheck) |
+| `1.5.4-v1` | Imutável | Distroless, sem healthcheck possível |
 
 Novas versões upstream geram nova tag (`<versao>-v1`); mudanças só deste repositório incrementam o sufixo (`1.5.4-v2`).
 
@@ -81,13 +83,13 @@ Use **Actions > Publicar imagem de container > Run workflow** e informe:
 
 - `context_path`: `nginx-exporter`;
 - `image_name`: `nginx-exporter`;
-- `image_tag`: `1.5.4-v1`;
+- `image_tag`: `1.5.4-v2`;
 - `dockerfile`: `Dockerfile`;
 - `platforms`: `linux/amd64`.
 
 ## Operação
 
-No homelab, o deploy usa os scripts `userapps/utils/runnginx-exporter.sh` do repositório `lzocateli/monitoring`.
+Na vm-nginx, o container é uma unidade Quadlet do [ansible-pves `vms-podman`](https://github.com/lzocateli/ansible-pves/tree/main/projects/pve/vms-podman). O script `userapps/utils/runnginx-exporter.sh` do repositório `lzocateli/monitoring` continua valendo para hosts fora do Ansible.
 
 ## Limitações conhecidas
 
