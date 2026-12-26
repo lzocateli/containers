@@ -116,7 +116,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `pve/pve02/vm-nginx/deploy/05-paperless.sh` no repositório `lzocateli/proxmox`. Faça `pg_dump` do banco `paperless` e backup de `media` antes de atualizar. Rollback exige restaurar o dump.
+Deploy: unidade Quadlet rootless do catálogo `vm_nginx.yml` em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, `deploy/05-paperless.sh` do `lzocateli/proxmox`, arquivado). Faça `pg_dump` do banco `paperless` e backup de `media` antes de atualizar. Rollback exige restaurar o dump.
 
 ## Limitações conhecidas
 

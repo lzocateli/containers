@@ -111,7 +111,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `pve/pve02/vm-nginx/deploy/06-stirling-pdf.sh` no repositório `lzocateli/proxmox`. Backup de `/configs` antes de atualizar.
+Deploy: unidade Quadlet rootless do catálogo `vm_nginx.yml` em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, `deploy/06-stirling-pdf.sh` do `lzocateli/proxmox`, arquivado). Backup de `/configs` antes de atualizar.
 
 ## Limitações conhecidas
 

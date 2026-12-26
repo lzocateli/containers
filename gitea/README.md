@@ -112,7 +112,7 @@ Use **Actions > Publicar imagem de container > Run workflow** com `context_path=
 
 ## Operação
 
-Deploy: `pve/pve03/vm-monitor/deploy/02-gitea.sh` no repositório `lzocateli/proxmox`. Backup: `/userapps/scripts/gitea-dump.sh` e `pg_dump` do banco `gitea`.
+Deploy: unidade Quadlet rootless do catálogo `vm_monitor.yml` em `lzocateli/ansible-pves` (`projects/pve/vms-podman`), aplicada pelo `vm-stack.yml` (até 2026-12, `deploy/02-gitea.sh` do `lzocateli/proxmox`, arquivado). Backup: `/userapps/scripts/gitea-dump.sh` e `pg_dump` do banco `gitea`.
 
 ## Limitações conhecidas
 
