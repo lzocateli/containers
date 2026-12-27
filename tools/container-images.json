@@ -80,6 +80,16 @@
       "reason": "Espelho da imagem upstream de inferência; teste funcional requer servidor e modelos."
     },
     {
+      "id": "immich-ml-cuda",
+      "imageName": "immich-ml-cuda",
+      "context": "immich-ml-cuda",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "check",
+      "reason": "Espelho da imagem upstream de inferência CUDA; teste funcional requer GPU NVIDIA, servidor e modelos."
+    },
+    {
       "id": "immich-postgres",
       "imageName": "immich-postgres",
       "context": "immich-postgres",
