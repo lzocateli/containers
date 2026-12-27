@@ -21,7 +21,7 @@ Variante CUDA do serviço de machine learning Immich v3.2.4, usada pela `vm-immi
 
 ## Conteúdo e finalidade
 
-Inclui a imagem oficial de inferência CUDA (providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` do ONNX Runtime) com AnyIO 4.14.2 e `perl-base` atualizado. O build prepara o AnyIO num estágio temporário com a mesma base; a imagem final não ganha `pip` novo. Não inclui driver NVIDIA (vem do host pelo CDI), modelos pré-baixados, dados de mídia, servidor, banco nem cache.
+Inclui a imagem oficial de inferência CUDA (providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` do ONNX Runtime) com AnyIO 4.14.2, certifi 2026.10.18 (CVE-2026-144304), Pillow 13.0.0 (5 CVEs críticas da 12.3.0) e `perl-base` atualizado. O build prepara esses pacotes num estágio temporário com a mesma base, só com wheels; a imagem final não ganha `pip` novo. O `orjson` tem uma CVE crítica ainda sem correção (CVE-2026-120506), que o gate ignora (`ignore-unfixed`); reavalie quando sair a versão corrigida. Não inclui driver NVIDIA (vem do host pelo CDI), modelos pré-baixados, dados de mídia, servidor, banco nem cache.
 
 ## Início rápido
 
@@ -76,7 +76,7 @@ Não reutilize `v3.2.4-v1` depois de publicada e não publique `latest`.
 
 ## Validação
 
-Build local `linux/amd64` em 2026-12-27: `perl-base` `5.34.0-3ubuntu1.13`, AnyIO 4.14.2 importado no runtime e os providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` disponíveis. O gate de vulnerabilidades da CI (Trivy) decide a publicação. Teste com GPU na `vm-immich` (RTX 3070, driver 595, Podman rootless com CDI): processo como `uid=10001(immich)`, `CUDAExecutionProvider` ativo, embedding CLIP `ViT-B-32__openai` gerado e 436 MiB usados na GPU.
+Build local `linux/amd64` em 2026-12-27: `perl-base` `5.34.0-3ubuntu1.13`, AnyIO 4.14.2 importado no runtime e os providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` disponíveis. O gate de vulnerabilidades da CI (Trivy) decide a publicação. Teste com GPU na `vm-immich` (RTX 3070, driver 595, Podman rootless com CDI): processo como `uid=10001(immich)`, `CUDAExecutionProvider` ativo, embedding CLIP `ViT-B-32__openai` gerado e 436 MiB usados na GPU. Com a Pillow 13: CLIP visual (512 dimensões) e detecção de rostos `buffalo_l` sobre uma foto JPEG da biblioteca, 954 MiB na GPU, sem erros.
 
 ## Publicação
 
