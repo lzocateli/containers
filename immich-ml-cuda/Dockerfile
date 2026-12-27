@@ -2,18 +2,22 @@
 FROM ghcr.io/immich-app/immich-machine-learning:v3.2.4-cuda@sha256:b9fdebfe7f07ff71f77e9d67d509d83c5e055da486a07c12080669c82a80c65e AS build
 
 RUN /opt/venv/bin/python -m ensurepip \
-  && /opt/venv/bin/python -m pip install --no-cache-dir --no-deps --target /tmp/anyio-patch 'anyio==4.14.2' \
-  && test -f /tmp/anyio-patch/anyio-4.14.2.dist-info/METADATA
+  && /opt/venv/bin/python -m pip install --no-cache-dir --no-deps --only-binary=:all: --target /tmp/py-patch \
+    'anyio==4.14.2' 'certifi==2026.10.18' 'pillow==13.0.0' \
+  && test -f /tmp/py-patch/anyio-4.14.2.dist-info/METADATA \
+  && test -f /tmp/py-patch/certifi-2026.10.18.dist-info/METADATA \
+  && test -f /tmp/py-patch/pillow-13.0.0.dist-info/METADATA
 
 FROM ghcr.io/immich-app/immich-machine-learning:v3.2.4-cuda@sha256:b9fdebfe7f07ff71f77e9d67d509d83c5e055da486a07c12080669c82a80c65e AS runtime
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends --only-upgrade perl-base \
   && rm -rf /var/lib/apt/lists/* \
-  && rm -rf /opt/venv/lib/python3.11/site-packages/anyio /opt/venv/lib/python3.11/site-packages/anyio-4.2.0.dist-info
+  && cd /opt/venv/lib/python3.11/site-packages \
+  && rm -rf anyio anyio-4.2.0.dist-info certifi certifi-2025.11.12.dist-info PIL pillow.libs pillow-12.3.0.dist-info
 
-COPY --from=build /tmp/anyio-patch/anyio /opt/venv/lib/python3.11/site-packages/anyio
-COPY --from=build /tmp/anyio-patch/anyio-4.14.2.dist-info /opt/venv/lib/python3.11/site-packages/anyio-4.14.2.dist-info
+# AnyIO, certifi (CVE-2026-144304) e Pillow (5 CVEs críticas da 12.3.0) do estágio de build, sem pip novo.
+COPY --from=build /tmp/py-patch/ /opt/venv/lib/python3.11/site-packages/
 
 # Sem root: o ML só grava em /cache (modelos e HF_HOME=/cache/hf-cache). Quem monta /cache de fora
 # precisa dar o diretório a 10001 (no Podman rootless, a opção de volume :U).
