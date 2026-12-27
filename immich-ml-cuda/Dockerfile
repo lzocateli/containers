@@ -15,6 +15,14 @@ RUN apt-get update \
 COPY --from=build /tmp/anyio-patch/anyio /opt/venv/lib/python3.11/site-packages/anyio
 COPY --from=build /tmp/anyio-patch/anyio-4.14.2.dist-info /opt/venv/lib/python3.11/site-packages/anyio-4.14.2.dist-info
 
+# Sem root: o ML só grava em /cache (modelos e HF_HOME=/cache/hf-cache). Quem monta /cache de fora
+# precisa dar o diretório a 10001 (no Podman rootless, a opção de volume :U).
+RUN groupadd --system --gid 10001 immich \
+  && useradd --system --uid 10001 --gid 10001 --home-dir /cache --no-create-home --shell /usr/sbin/nologin immich \
+  && install -d -o 10001 -g 10001 -m 0750 /cache
+
+USER 10001:10001
+
 LABEL org.opencontainers.image.title="lzocateli/immich-ml-cuda" \
   org.opencontainers.image.description="Machine learning Immich v3.2.4 (CUDA 12.2, onnxruntime-gpu) com AnyIO 4.14.2 para a vm-immich." \
   org.opencontainers.image.source="https://github.com/lzocateli/containers" \

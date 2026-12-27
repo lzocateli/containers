@@ -14,7 +14,7 @@ Variante CUDA do serviço de machine learning Immich v3.2.4, usada pela `vm-immi
 | Imagem prevista | `lzocateli/immich-ml-cuda:v3.2.4-v1` |
 | Base | `ghcr.io/immich-app/immich-machine-learning:v3.2.4-cuda@sha256:b9fdebfe7f07ff71f77e9d67d509d83c5e055da486a07c12080669c82a80c65e` (Ubuntu 22.04, CUDA 12.2, `onnxruntime-gpu` 1.26.0) |
 | Plataformas declaradas | `linux/amd64` |
-| Usuário, entrypoint e comando | Config.User vazio (root inicial); `tini --`, `python -m immich_ml`, herdados da base |
+| Usuário, entrypoint e comando | `USER 10001:10001` (`immich`, sem root); `tini --` e `python -m immich_ml` herdados da base |
 | Exposição | Rede interna dos containers, sem porta publicada no host |
 | Requisitos do host | Driver NVIDIA >= 535 (CUDA 12.2) e o dispositivo entregue ao container (CDI `nvidia.com/gpu=all` no Podman ou `deploy.resources.reservations.devices` no Compose) |
 | Código-fonte e documentação | [Repositório da imagem](https://github.com/lzocateli/containers/tree/main/immich-ml-cuda) |
@@ -37,7 +37,7 @@ Execute com o servidor do mesmo release (`lzocateli/immich-server:v3.2.4-v1`), n
 [Container]
 Image=docker.io/lzocateli/immich-ml-cuda:v3.2.4-v1
 AddDevice=nvidia.com/gpu=all
-Volume=/userapps/var/immich/model-cache:/cache
+Volume=/userapps/var/immich/model-cache:/cache:Z,U
 ```
 
 O host precisa do `nvidia-container-toolkit` e do `/etc/cdi/nvidia.yaml` gerado por `nvidia-ctk cdi generate`. Confira com `podman run --rm --device nvidia.com/gpu=all <imagem> nvidia-smi` (o `nvidia-smi` vem do host pelo CDI).
@@ -49,7 +49,7 @@ O host precisa do `nvidia-container-toolkit` e do `/etc/cdi/nvidia.yaml` gerado 
 | `TZ` | Não | Não | Fuso horário. |
 | `MACHINE_LEARNING_*` | Não | Não | Ajustes de modelos, workers e tempo ocioso; consulte a documentação da mesma release. |
 
-O volume `/cache` é gravável e guarda os modelos baixados; preservá-lo evita novo download.
+O volume `/cache` guarda os modelos baixados e o `HF_HOME`; preservá-lo evita novo download. Ele precisa pertencer ao uid 10001. No Podman rootless, `:U` ajusta o dono (no host ele fica com o subuid correspondente; para apagar, use `podman unshare rm -rf <dir>`). No Docker, rode `chown -R 10001:10001 <dir>` uma vez. Um cache criado antes pela imagem que rodava como root precisa dessa troca de dono.
 
 ## Inicialização e ciclo de vida
 
@@ -76,7 +76,7 @@ Não reutilize `v3.2.4-v1` depois de publicada e não publique `latest`.
 
 ## Validação
 
-Build local `linux/amd64` em 2026-12-27: `perl-base` `5.34.0-3ubuntu1.13`, AnyIO 4.14.2 importado no runtime e os providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` disponíveis. O gate de vulnerabilidades da CI (Trivy) decide a publicação. O teste funcional com GPU roda na `vm-immich`.
+Build local `linux/amd64` em 2026-12-27: `perl-base` `5.34.0-3ubuntu1.13`, AnyIO 4.14.2 importado no runtime e os providers `TensorrtExecutionProvider`, `CUDAExecutionProvider` e `CPUExecutionProvider` disponíveis. O gate de vulnerabilidades da CI (Trivy) decide a publicação. Teste com GPU na `vm-immich` (RTX 3070, driver 595, Podman rootless com CDI): processo como `uid=10001(immich)`, `CUDAExecutionProvider` ativo, embedding CLIP `ViT-B-32__openai` gerado e 436 MiB usados na GPU.
 
 ## Publicação
 
