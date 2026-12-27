@@ -495,6 +495,46 @@
       "platforms": ["linux/amd64"],
       "scanPlatform": "linux/amd64",
       "validation": "build"
+    },
+    {
+      "id": "stalwart",
+      "imageName": "stalwart",
+      "context": "stalwart",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "smokeTest": "scripts/smoke-test.sh"
+    },
+    {
+      "id": "clamav",
+      "imageName": "clamav",
+      "context": "clamav",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "smokeTest": "scripts/smoke-test.sh"
+    },
+    {
+      "id": "unbound",
+      "imageName": "unbound",
+      "context": "unbound",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "smokeTest": "scripts/smoke-test.sh"
+    },
+    {
+      "id": "bulwark",
+      "imageName": "bulwark",
+      "context": "bulwark",
+      "dockerfile": "Dockerfile",
+      "platforms": ["linux/amd64"],
+      "scanPlatform": "linux/amd64",
+      "validation": "build",
+      "smokeTest": "scripts/smoke-test.sh"
     }
   ]
 }
