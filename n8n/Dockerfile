@@ -1,4 +1,4 @@
-FROM docker.io/n8nio/n8n:3.7.4@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
+FROM docker.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
 
 LABEL org.opencontainers.image.title="n8n para o homelab" \
       org.opencontainers.image.description="n8n 3.7.4 oficial fixado por digest para a VM vm-nginx" \

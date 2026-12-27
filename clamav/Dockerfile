@@ -2,7 +2,7 @@
 
 # docker.io/clamav/clamav:1.5.5-debian-unprivileged: variante oficial sem root (clamav 1000:1000),
 # com clamd, freshclam e clamav-milter.
-FROM docker.io/clamav/clamav@sha256:b3270869eb25ca2d1688186d10b6a5d0552bb7c675216eab7c41c5b1d3c8ae08
+FROM docker.io/clamav/clamav@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
 
 USER root
 # Pacotes do Debian atualizados no build (correções de segurança publicadas depois da base).

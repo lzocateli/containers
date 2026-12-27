@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/certbot/dns-cloudflare:v5.11.0
+FROM docker.io/certbot/dns-cloudflare:v5.12.1
 
 ARG IMAGE_VERSION="5.11.0-v1"
 

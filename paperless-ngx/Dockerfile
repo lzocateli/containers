@@ -1,4 +1,4 @@
-FROM ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0
+FROM ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
 
 LABEL org.opencontainers.image.title="Paperless-ngx para o homelab" \
       org.opencontainers.image.description="Paperless-ngx 3.6.0 com pacotes Debian e Django corrigidos" \
