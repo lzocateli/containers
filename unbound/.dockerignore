@@ -1,0 +1,22 @@
+# Contexto mínimo: só o que o Dockerfile copia
+*
+!Dockerfile
+!unbound.conf
+!entrypoint.sh
+
+# Bloqueio explícito de material local sensível
+.git
+.github
+.env
+.env.*
+secrets/
+credentials/
+*.key
+*.pem
+*.p12
+*.pfx
+data/
+backups/
+backup/
+*.dump
+*.sql.gz
