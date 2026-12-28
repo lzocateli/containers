@@ -8,7 +8,7 @@ ARG UNBOUND_VERSION=1.26.3-r0
 # drill (ldns-tools) só para o teste de saúde, que pergunta "localhost" (zona local do unbound):
 # prova que o processo responde sem depender da internet.
 RUN apk upgrade --no-cache \
-  && apk add --no-cache "unbound=${UNBOUND_VERSION}" dnssec-root drill \
+  && apk add --no-cache dnssec-root drill "unbound=${UNBOUND_VERSION}" \
   && addgroup -S -g 10053 resolver \
   && adduser -S -D -H -u 10053 -G resolver -s /sbin/nologin resolver \
   && install -d -o 10053 -g 10053 -m 0750 /var/lib/unbound
