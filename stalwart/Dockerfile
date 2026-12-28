@@ -9,7 +9,7 @@ ARG STALWART_CLI_VERSION=2.0.2
 ARG STALWART_CLI_SHA256=71027ee7205085bb88994668fba018866de0620a4185ae758ef25ef405d694d5
 
 RUN apk add --no-cache curl xz \
-  && curl -fsSL -o /tmp/stalwart-cli.tar.xz \
+  && curl -fsSL --proto "=https" --tlsv1.2 -o /tmp/stalwart-cli.tar.xz \
     "https://github.com/stalwartlabs/cli/releases/download/v${STALWART_CLI_VERSION}/stalwart-cli-x86_64-unknown-linux-musl.tar.xz" \
   && echo "${STALWART_CLI_SHA256}  /tmp/stalwart-cli.tar.xz" | sha256sum -c - \
   && mkdir -p /tmp/cli \
