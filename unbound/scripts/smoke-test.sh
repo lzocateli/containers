@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly default_image='docker.io/lzocateli/unbound:1.26.3-v1'
+readonly default_image='docker.io/lzocateli/unbound:1.26.3-v2'
 image="$default_image"
 timeout_seconds=60
 
@@ -11,7 +11,7 @@ Uso: smoke-test.sh [--image IMAGEM] [--timeout SEGUNDOS] [--help]
 
 Sobe o unbound sem rede e confere:
   - o processo roda como 10053 (sem root);
-  - a configuração passa no unbound-checkconf;
+  - a configuração passa no unbound-checkconf e tem harden-referral-path: no;
   - a porta 5353 responde (zona local "localhost") em UDP e em TCP;
   - a versão fica oculta (hide-version).
 O container sobe com --rm e é parado no fim.
@@ -20,7 +20,7 @@ Dependências: Bash 4+ e Docker Engine ou Podman 4+.
 CONTAINER_RUNTIME=docker|podman força o runtime; sem ela, usa o que tem a imagem local.
 
 Opções:
-  --image IMAGEM       Imagem local a testar (padrão: lzocateli/unbound:1.26.3-v1)
+  --image IMAGEM       Imagem local a testar (padrão: lzocateli/unbound:1.26.3-v2)
   --timeout SEGUNDOS   Limite para o unbound responder (padrão: 60)
   -h, --help           Exibe esta ajuda sem acessar o runtime
 
@@ -96,6 +96,9 @@ uid="$("$ENGINE" exec "$app" id -u)"
 
 "$ENGINE" exec "$app" unbound-checkconf /etc/unbound/unbound.conf >/dev/null \
   || fail 'unbound-checkconf reprovou a configuração.'
+# Com yes, domínios cujos NS ficam em zona assinada com ECDSA (Cloudflare) davam SERVFAIL.
+referral_path="$("$ENGINE" exec "$app" unbound-checkconf -o harden-referral-path /etc/unbound/unbound.conf)"
+[[ "$referral_path" == no ]] || fail "harden-referral-path deve ser no (veio: $referral_path)."
 
 start=$SECONDS
 answer=''
