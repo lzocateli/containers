@@ -1,4 +1,4 @@
-FROM docker.io/frooodle/s-pdf:3.6.1@sha256:50d14668b3354152f5f8ed50be3daef98225cf6266a9531c131f15f580281055
+FROM docker.io/frooodle/s-pdf:3.6.3@sha256:140fb187a1a4d6b3fc2d10713c24c52eced6f0898743ce277a77d14ca57d8667
 
 LABEL org.opencontainers.image.title="Stirling-PDF para o homelab" \
       org.opencontainers.image.description="Stirling-PDF 3.6.1 oficial fixado por digest para a VM vm-nginx" \
