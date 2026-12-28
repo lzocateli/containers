@@ -31,4 +31,4 @@ LABEL org.opencontainers.image.title="lzocateli/unbound" \
   org.opencontainers.image.documentation="https://github.com/lzocateli/containers/tree/main/unbound" \
   org.opencontainers.image.url="https://nlnetlabs.nl/projects/unbound/" \
   org.opencontainers.image.licenses="BSD-3-Clause" \
-  org.opencontainers.image.version="1.26.3-v1"
+  org.opencontainers.image.version="1.26.3-v2"

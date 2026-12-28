@@ -22,7 +22,7 @@ autoritativos direto. Com TCP habilitado, o Stalwart também pode validar DANE n
 
 | Item | Valor |
 | --- | --- |
-| Imagem | `lzocateli/unbound:1.26.3-v1` |
+| Imagem | `lzocateli/unbound:1.26.3-v2` |
 | Imagem base | `docker.io/library/alpine:3.25.1` (fixada por digest) |
 | Pacotes | `unbound=1.26.3-r0`, `dnssec-root`, `drill` |
 | Plataformas | `linux/amd64` |
@@ -55,7 +55,7 @@ autoritativos direto. Com TCP habilitado, o Stalwart também pode validar DANE n
 podman network create mail
 podman run -d --name unbound --network mail --memory=256m \
   --read-only --tmpfs /var/lib/unbound:rw,uid=10053,gid=10053 \
-  lzocateli/unbound:1.26.3-v1
+  lzocateli/unbound:1.26.3-v2
 ```
 
 No Stalwart, use o resolvedor `Custom` apontando para o IP do container na porta 5353, com
@@ -92,15 +92,16 @@ Nenhum segredo é necessário.
 ## Build local
 
 ```bash
-docker build --pull --tag lzocateli/unbound:1.26.3-v1 unbound
-bash unbound/scripts/smoke-test.sh --image lzocateli/unbound:1.26.3-v1
+docker build --pull --tag lzocateli/unbound:1.26.3-v2 unbound
+bash unbound/scripts/smoke-test.sh --image lzocateli/unbound:1.26.3-v2
 ```
 
 ## Tags e compatibilidade
 
 | Tag | Mutabilidade | Uso recomendado |
 | --- | --- | --- |
-| `1.26.3-v1` | Imutável | Produção |
+| `1.26.3-v2` | Imutável | Produção (`harden-referral-path: no`) |
+| `1.26.3-v1` | Imutável | Não usar: `harden-referral-path: yes` dava SERVFAIL em domínios na Cloudflare |
 
 Novas versões do pacote geram nova tag (`<versao>-v1`); mudanças só deste repositório
 incrementam o sufixo (`1.26.3-v2`).
