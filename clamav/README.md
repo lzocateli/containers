@@ -83,12 +83,15 @@ O Stalwart não tem ClamAV nativo; ele o consulta como milter (documentação of
 `/docs/mta/filter/milter/`). Objeto do plano:
 
 ```json
-{"@type":"upsert","object":"MtaMilter","matchOn":["host"],"value":{
-  "host":"clamav","port":7357,"stages":{"data":true},
-  "enable":{"else":"listener == 'smtp' || listener == 'submissions'"},
-  "tempFailOnError":true,"protocolVersion":"v6",
-  "connectTimeout":"30s","commandTimeout":"30s","dataTimeout":"60s"}}
+{"@type":"upsert","object":"MtaMilter","matchOn":["host"],"value":{"mtamilter-clamav":{
+  "host":"10.89.10.31","port":7357,"stages":{"data":true},"enable":{"else":"true"},
+  "tempFailOnError":true,"protocolVersion":"v6","useTls":false,
+  "connectTimeout":30000,"commandTimeout":30000,"dataTimeout":60000,
+  "maxResponseSize":52428800}}}
 ```
+
+Formato conferido com o Stalwart v1.3.2 e o `stalwart-cli` 2.0.2: `value` é um mapa de id local
+para objeto, os tempos são em milissegundos e `host` é um IP (o do container na rede `mail`).
 
 `tempFailOnError` faz o Stalwart responder `451 4.3.5` se o ClamAV estiver fora; nenhuma
 mensagem passa sem varredura. Teste com o arquivo EICAR (deve receber 5xx).
