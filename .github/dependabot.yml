@@ -24,6 +24,7 @@ updates:
       - /hugo
       - /blog-listmonk
       - /bulwark
+      - /vandelay
       - /certbot
       - /clamav
       - /devops
